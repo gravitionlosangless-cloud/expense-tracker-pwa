@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, memo, useEffect, useState } from 'react';
 import {
   Area,
   Bar,
@@ -187,7 +187,7 @@ function DayBarStrip({ trendData, isDark, activeIndex, pointerHandlers }) {
   );
 }
 
-export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
+export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
   const [trendMode, setTrendMode] = useState('area'); // 'bar' | 'area'
   const [activeIndex, setActiveIndex] = useState(null);
 
@@ -614,4 +614,4 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
       </div>
     </div>
   );
-}
+});

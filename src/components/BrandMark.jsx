@@ -1,5 +1,7 @@
+import { memo } from 'react';
+
 // Minimal obsidian-and-ember mark shared by the header, favicon and PWA icons.
-export function BrandMark({ className = 'w-5 h-5' }) {
+export const BrandMark = memo(function BrandMark({ className = 'w-5 h-5' }) {
   return (
     <svg
       viewBox="0 0 512 512"
@@ -28,4 +30,4 @@ export function BrandMark({ className = 'w-5 h-5' }) {
       <circle cx="326" cy="256" r="13" fill="#ee6a3c" />
     </svg>
   );
-}
+});

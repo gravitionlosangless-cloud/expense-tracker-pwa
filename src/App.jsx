@@ -45,7 +45,7 @@ const SEEDED_KEY = 'jibyar_seeded_v1';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard'); // dashboard | transactions | reports | settings
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const scrollProgressRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     const saved = storage.getTheme();
     if (saved === 'light' || saved === 'dark') return saved;
@@ -96,15 +96,29 @@ export default function App() {
   }, []);
 
   // Scroll hairline progress bar (inspired by goadex.com)
+  // Updated through rAF + direct DOM transform so scrolling never re-renders React.
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+    const applyProgress = () => {
+      rafId = 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (scrollProgressRef.current) {
+        scrollProgressRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(applyProgress);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    applyProgress();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [activeTab]);
 
   // Theme side-effect
@@ -147,7 +161,7 @@ export default function App() {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
-  const triggerInstall = async () => {
+  const triggerInstall = useCallback(async () => {
     if (!deferredInstallPrompt) return;
     deferredInstallPrompt.prompt();
     const { outcome } = await deferredInstallPrompt.userChoice;
@@ -155,7 +169,7 @@ export default function App() {
       notify('جیب‌یار با موفقیت نصب شد!');
     }
     setDeferredInstallPrompt(null);
-  };
+  }, [deferredInstallPrompt, notify]);
 
   // Flush offline queue to Google Sheets
   const flushQueue = useCallback(
@@ -309,7 +323,7 @@ export default function App() {
   );
 
   // CRUD handlers
-  const handleSaveTransaction = async (tx, isEdit) => {
+  const handleSaveTransaction = useCallback(async (tx, isEdit) => {
     setTransactions((prev) =>
       isEdit ? prev.map((item) => (item.id === tx.id ? tx : item)) : [tx, ...prev]
     );
@@ -334,9 +348,9 @@ export default function App() {
         setIsSyncing(false);
       }
     }
-  };
+  }, [notify, scriptUrl]);
 
-  const handleDeleteTransaction = async (id) => {
+  const handleDeleteTransaction = useCallback(async (id) => {
     const removed = transactions.find((t) => t.id === id);
     setTransactions((prev) => prev.filter((item) => item.id !== id));
 
@@ -365,9 +379,9 @@ export default function App() {
         setIsSyncing(false);
       }
     }
-  };
+  }, [transactions, scriptUrl, notify, handleSaveTransaction]);
 
-  const handleQuickAdd = (btn) => {
+  const handleQuickAdd = useCallback((btn) => {
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       try {
         navigator.vibrate(18);
@@ -410,24 +424,24 @@ export default function App() {
           setPendingQueue(storage.enqueue({ type: 'create', tx }));
         });
     }
-  };
+  }, [accounts, scriptUrl, notify, handleDeleteTransaction]);
 
-  const handleQuickButtonsChange = (next) => {
+  const handleQuickButtonsChange = useCallback((next) => {
     setQuickButtons(next);
     syncConfigToSheet({ quickButtons: next });
-  };
+  }, [syncConfigToSheet]);
 
-  const handleCategoriesChange = (next) => {
+  const handleCategoriesChange = useCallback((next) => {
     setCategories(next);
     syncConfigToSheet({ categories: next });
-  };
+  }, [syncConfigToSheet]);
 
-  const handleAccountsChange = (next) => {
+  const handleAccountsChange = useCallback((next) => {
     setAccounts(next);
     syncConfigToSheet({ accounts: next });
-  };
+  }, [syncConfigToSheet]);
 
-  const handleSaveScriptUrl = (url, sheetUrl, sheetName) => {
+  const handleSaveScriptUrl = useCallback((url, sheetUrl, sheetName) => {
     setScriptUrl(url);
     storage.setScriptUrl(url);
     if (sheetUrl || sheetName) {
@@ -437,9 +451,9 @@ export default function App() {
     if (url && navigator.onLine) {
       pullFromSheet(url, true);
     }
-  };
+  }, [pullFromSheet]);
 
-  const handleImportBackup = (data) => {
+  const handleImportBackup = useCallback((data) => {
     if (!data || !Array.isArray(data.transactions)) {
       notify('ساختار فایل پشتیبان نامعتبر است', 'error');
       return;
@@ -450,23 +464,23 @@ export default function App() {
     }
     if (Array.isArray(data.accounts) && data.accounts.length > 0) setAccounts(data.accounts);
     notify(`${toFaDigits(data.transactions.length)} تراکنش بازیابی شد`);
-  };
+  }, [notify]);
 
-  const handleLoadSampleData = () => {
+  const handleLoadSampleData = useCallback(() => {
     const sample = createSampleTransactions();
     setTransactions(sample);
     localStorage.setItem(SEEDED_KEY, '1');
     notify('داده‌های نمونه بارگذاری شدند');
-  };
+  }, [notify]);
 
-  const handleClearAllData = () => {
+  const handleClearAllData = useCallback(() => {
     storage.clearAll();
     localStorage.setItem(SEEDED_KEY, '1');
     setTransactions([]);
     setPendingQueue([]);
     setLastSync('');
     notify('تمام داده‌های محلی پاک شدند', 'info');
-  };
+  }, [notify]);
 
   // Period filtering & analytics
   const ranges = useMemo(
@@ -619,6 +633,11 @@ export default function App() {
       }));
   }, [period, periodTransactions, ranges]);
 
+  const recentTransactions = useMemo(
+    () => periodTransactions.slice(0, 6),
+    [periodTransactions]
+  );
+
   const recentTitles = useMemo(() => {
     const seen = new Set();
     const list = [];
@@ -640,15 +659,40 @@ export default function App() {
     { id: 'settings', label: 'تنظیمات', icon: Settings }
   ];
 
-  const openNewTx = () => {
+  const openNewTx = useCallback(() => {
     setEditingTx(null);
     setTxModalOpen(true);
-  };
+  }, []);
 
-  const openEditTx = (tx) => {
+  const openEditTx = useCallback((tx) => {
     setEditingTx(tx);
     setTxModalOpen(true);
-  };
+  }, []);
+
+  const closeTxModal = useCallback(() => {
+    setTxModalOpen(false);
+    setEditingTx(null);
+  }, []);
+
+  const openQuickModal = useCallback(() => setQuickModalOpen(true), []);
+
+  const closeQuickModal = useCallback(() => setQuickModalOpen(false), []);
+
+  const openAllTransactions = useCallback(() => setActiveTab('transactions'), []);
+
+  const handleSaveQuickButton = useCallback((qb) => {
+    handleQuickButtonsChange([...quickButtons, qb]);
+    notify(`«${qb.title}» به دکمه‌های سریع اضافه شد`, 'info');
+  }, [handleQuickButtonsChange, quickButtons, notify]);
+
+  const handlePullFromSheet = useCallback(() => pullFromSheet(), [pullFromSheet]);
+
+  const handleToggleTheme = useCallback(
+    () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
+    []
+  );
+
+  const dismissToast = useCallback(() => setToast(null), []);
 
   const syncStatusUI = () => {
     if (!scriptUrl) {
@@ -751,7 +795,7 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              onClick={handleToggleTheme}
               className="w-9 h-9 rounded-[10px] flex items-center justify-center border border-black/[0.09] dark:border-[#1d1d21] bg-white/70 dark:bg-[#0d0d0f] text-[#52525b] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42] transition-colors"
               title="تغییر حالت روشن / تاریک"
             >
@@ -772,8 +816,9 @@ export default function App() {
         {/* Scroll Progress Hairline */}
         <div className="h-[1px] w-full bg-transparent overflow-hidden">
           <div
-            className="h-full bg-gradient-to-l from-[#ee6a3c] via-[#f5f5f4]/70 to-transparent transition-[width] duration-75"
-            style={{ width: `${scrollProgress * 100}%` }}
+            ref={scrollProgressRef}
+            className="h-full w-full origin-right bg-gradient-to-l from-[#ee6a3c] via-[#f5f5f4]/70 to-transparent"
+            style={{ transform: 'scaleX(0)' }}
           />
         </div>
       </header>
@@ -793,14 +838,14 @@ export default function App() {
               stats={stats}
               categoryBreakdown={categoryBreakdown}
               trendData={trendData}
-              recentTransactions={periodTransactions.slice(0, 6)}
+              recentTransactions={recentTransactions}
               quickButtons={quickButtons}
               categories={categories}
               isDark={theme === 'dark'}
               onQuickAdd={handleQuickAdd}
-              onManageQuickButtons={() => setQuickModalOpen(true)}
+              onManageQuickButtons={openQuickModal}
               onEditTx={openEditTx}
-              onOpenAllTransactions={() => setActiveTab('transactions')}
+              onOpenAllTransactions={openAllTransactions}
               onOpenNewTx={openNewTx}
             />
           )}
@@ -845,16 +890,16 @@ export default function App() {
               lastSync={lastSync}
               pendingCount={pendingQueue.length}
               isSyncing={isSyncing}
-              onPullFromSheet={() => pullFromSheet()}
+              onPullFromSheet={handlePullFromSheet}
               onPushAllToSheet={pushAllToSheet}
               onRebuildReport={rebuildReport}
               theme={theme}
-              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              onToggleTheme={handleToggleTheme}
               categories={categories}
               onCategoriesChange={handleCategoriesChange}
               accounts={accounts}
               onAccountsChange={handleAccountsChange}
-              onOpenQuickButtons={() => setQuickModalOpen(true)}
+              onOpenQuickButtons={openQuickModal}
               transactions={transactions}
               onImportBackup={handleImportBackup}
               onLoadSampleData={handleLoadSampleData}
@@ -927,16 +972,10 @@ export default function App() {
       {/* Modals & Toasts */}
       <TransactionModal
         open={txModalOpen}
-        onClose={() => {
-          setTxModalOpen(false);
-          setEditingTx(null);
-        }}
+        onClose={closeTxModal}
         onSave={handleSaveTransaction}
         onDelete={handleDeleteTransaction}
-        onSaveQuickButton={(qb) => {
-          handleQuickButtonsChange([...quickButtons, qb]);
-          notify(`«${qb.title}» به دکمه‌های سریع اضافه شد`, 'info');
-        }}
+        onSaveQuickButton={handleSaveQuickButton}
         editingTx={editingTx}
         categories={categories}
         accounts={accounts}
@@ -945,14 +984,14 @@ export default function App() {
 
       <QuickButtonsModal
         open={quickModalOpen}
-        onClose={() => setQuickModalOpen(false)}
+        onClose={closeQuickModal}
         quickButtons={quickButtons}
         onChange={handleQuickButtonsChange}
         categories={categories}
         accounts={accounts}
       />
 
-      <Toast toast={toast} onDismiss={() => setToast(null)} />
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   );
 }

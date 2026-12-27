@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { JalaliDatePicker } from './JalaliDatePicker';
 
 const OPTIONS = [
@@ -7,7 +8,7 @@ const OPTIONS = [
   { id: 'custom', label: 'دلخواه' }
 ];
 
-export function PeriodSelector({
+export const PeriodSelector = memo(function PeriodSelector({
   period,
   onPeriodChange,
   customStart,
@@ -55,4 +56,4 @@ export function PeriodSelector({
       )}
     </div>
   );
-}
+});

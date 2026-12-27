@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Cloud,
@@ -23,7 +23,7 @@ import { sheetsApi } from '../services/sheetsApi';
 import { toFaDigits } from '../utils/persianNumbers';
 import { DynamicIcon, IconBadge } from '../components/IconBadge';
 
-export function SettingsView({
+export const SettingsView = memo(function SettingsView({
   scriptUrl,
   onSaveScriptUrl,
   sheetMeta,
@@ -519,4 +519,4 @@ export function SettingsView({
       </section>
     </div>
   );
-}
+});

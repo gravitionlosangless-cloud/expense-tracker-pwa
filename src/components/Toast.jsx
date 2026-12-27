@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import { AlertCircle, CheckCircle2, Info, RotateCcw } from 'lucide-react';
 
-export function Toast({ toast, onDismiss }) {
+export const Toast = memo(function Toast({ toast, onDismiss }) {
   if (!toast) return null;
 
   const isError = toast.type === 'error';
@@ -43,4 +44,4 @@ export function Toast({ toast, onDismiss }) {
       </div>
     </div>
   );
-}
+});

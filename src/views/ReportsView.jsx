@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import {
   Bar,
   BarChart,
@@ -32,7 +32,7 @@ function WeekdayTooltip({ active, payload, label }) {
   );
 }
 
-export function ReportsView({
+export const ReportsView = memo(function ReportsView({
   periodTransactions,
   allTransactions,
   categoryBreakdown,
@@ -313,4 +313,4 @@ export function ReportsView({
       </section>
     </div>
   );
-}
+});

@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Check, Plus, Trash2, X } from 'lucide-react';
 import { COLOR_OPTIONS, ICON_OPTIONS, TRANSACTION_TYPES } from '../data/defaults';
 import { formatMoney, formatMoneyInput, parseNumericInput } from '../utils/persianNumbers';
 import { DynamicIcon, IconBadge } from './IconBadge';
 
-export function QuickButtonsModal({
+export const QuickButtonsModal = memo(function QuickButtonsModal({
   open,
   onClose,
   quickButtons,
@@ -329,4 +329,4 @@ export function QuickButtonsModal({
       </div>
     </div>
   );
-}
+});

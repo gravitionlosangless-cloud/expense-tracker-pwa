@@ -385,6 +385,147 @@
 .delay-4 { animation-delay: 200ms; }
 .delay-5 { animation-delay: 250ms; }
 
+/* Mobile performance pass: flat opaque surfaces, no backdrop blur, light shadows,
+   and no looping/decorative animation while scrolling on phones */
+@media (max-width: 768px) {
+  .app-bg {
+    background-color: #f4f4f2;
+    background-image: none;
+    background-attachment: scroll;
+  }
+
+  .dark .app-bg {
+    background-color: #070708;
+  }
+
+  .app-bg::before {
+    display: none;
+  }
+
+  header.sticky,
+  nav.fixed.bottom-0 {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  header.sticky {
+    background-color: #f4f4f2;
+  }
+
+  .dark header.sticky {
+    background-color: #070708;
+  }
+
+  nav.fixed.bottom-0 {
+    background-color: #f4f4f2;
+  }
+
+  .dark nav.fixed.bottom-0 {
+    background-color: #070708;
+  }
+
+  /* Remove every Tailwind/backdrop blur utility on mobile */
+  [class*='backdrop-blur'] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .glass-card,
+  .hero-obsidian-card,
+  .brand-mark-tile {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: none !important;
+  }
+
+  .glass-card {
+    background-color: #ffffff;
+    background-image: none;
+    box-shadow: none !important;
+  }
+
+  .dark .glass-card {
+    background-color: #111113;
+  }
+
+  .glass-card-hover:hover {
+    transform: none !important;
+  }
+
+  .hero-obsidian-card {
+    background-color: #111113;
+    background-image: none;
+    box-shadow: none !important;
+  }
+
+  .dark .hero-obsidian-card {
+    background-color: #111113;
+  }
+
+  .ember-glow-card {
+    background-color: #ffffff;
+    background-image: none;
+    box-shadow: none !important;
+  }
+
+  .dark .ember-glow-card {
+    background-color: #111113;
+    background-image: none;
+    box-shadow: none !important;
+  }
+
+  .brand-mark-tile {
+    background-color: #111113;
+    background-image: none;
+    box-shadow: none !important;
+  }
+
+  .btn-primary-adex {
+    box-shadow: none !important;
+  }
+
+  /* Kill heavy glows/filters on cards, SVG plots and bars */
+  .glass-card,
+  .glass-card-hover,
+  .hero-obsidian-card,
+  .ember-glow-card,
+  .brand-mark-tile,
+  .chart-ribbed svg,
+  .chart-ribbed .recharts-wrapper,
+  .strip-bar,
+  .strip-bar-hot,
+  .strip-bar-active,
+  .strip-bar-hot.strip-bar-active {
+    filter: none !important;
+  }
+
+  .strip-bar {
+    transition: none !important;
+  }
+
+  .chart-ribbed::before {
+    display: none;
+  }
+
+  .animate-rise,
+  .animate-view-enter,
+  .animate-slide-up,
+  .animate-fade-in,
+  .animate-pop-in {
+    animation: none !important;
+  }
+
+  .animate-spin {
+    animation-duration: 1.6s !important;
+  }
+
+  .glass-card *,
+  .hero-obsidian-card *,
+  .strip-bar {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

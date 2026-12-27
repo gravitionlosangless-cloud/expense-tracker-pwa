@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { ArrowLeftRight, CreditCard, Store } from 'lucide-react';
 import { TRANSACTION_TYPES } from '../data/defaults';
 import { formatMoney, toFaDigits } from '../utils/persianNumbers';
 import { IconBadge } from './IconBadge';
 
-export function TransactionItem({ tx, categories = [], onEdit }) {
+export const TransactionItem = memo(function TransactionItem({ tx, categories = [], onEdit }) {
   const cat = categories.find((c) => c.name === tx.category);
   const iconName = cat?.icon || (tx.type === TRANSACTION_TYPES.TRANSFER ? 'ArrowLeftRight' : 'Tag');
   const iconColor =
@@ -73,4 +74,4 @@ export function TransactionItem({ tx, categories = [], onEdit }) {
       </div>
     </button>
   );
-}
+});

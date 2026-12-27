@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   ArrowDownLeft,
   ArrowLeft,
@@ -20,7 +21,7 @@ import { IconBadge } from '../components/IconBadge';
 import { PeriodSelector } from '../components/PeriodSelector';
 import { TransactionItem } from '../components/TransactionItem';
 
-export function DashboardView({
+export const DashboardView = memo(function DashboardView({
   period,
   onPeriodChange,
   customStart,
@@ -359,4 +360,4 @@ export function DashboardView({
       </section>
     </div>
   );
-}
+});

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   JALALI_MONTHS,
@@ -17,7 +17,7 @@ import {
 } from '../utils/jalali';
 import { toFaDigits } from '../utils/persianNumbers';
 
-export function JalaliDatePicker({ value, onChange, label, compact = false }) {
+export const JalaliDatePicker = memo(function JalaliDatePicker({ value, onChange, label, compact = false }) {
   const [open, setOpen] = useState(false);
 
   const initial = useMemo(() => {
@@ -195,4 +195,4 @@ export function JalaliDatePicker({ value, onChange, label, compact = false }) {
       )}
     </div>
   );
-}
+});

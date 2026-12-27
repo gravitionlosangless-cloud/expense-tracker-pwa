@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownLeft,
   ArrowLeftRight,
@@ -53,7 +53,7 @@ const QUICK_AMOUNTS = [
   { label: '+۱,۰۰۰,۰۰۰', add: 1000000 }
 ];
 
-export function TransactionModal({
+export const TransactionModal = memo(function TransactionModal({
   open,
   onClose,
   onSave,
@@ -501,4 +501,4 @@ export function TransactionModal({
       </div>
     </div>
   );
-}
+});

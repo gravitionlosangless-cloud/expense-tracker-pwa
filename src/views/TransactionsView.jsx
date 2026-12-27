@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import {
   Download,
   FileSpreadsheet,
@@ -15,7 +15,7 @@ import { TransactionItem } from '../components/TransactionItem';
 
 const TYPE_FILTERS = ['همه', TRANSACTION_TYPES.EXPENSE, TRANSACTION_TYPES.INCOME, TRANSACTION_TYPES.TRANSFER];
 
-export function TransactionsView({
+export const TransactionsView = memo(function TransactionsView({
   transactions,
   categories,
   period,
@@ -76,12 +76,16 @@ export function TransactionsView({
     return ['همه', ...Array.from(set)];
   }, [categories, transactions]);
 
-  const totalFilteredExpense = filtered
-    .filter((t) => t.type === TRANSACTION_TYPES.EXPENSE)
-    .reduce((s, t) => s + (Number(t.amount) || 0), 0);
-  const totalFilteredIncome = filtered
-    .filter((t) => t.type === TRANSACTION_TYPES.INCOME)
-    .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  const totals = useMemo(() => {
+    let expense = 0;
+    let income = 0;
+    for (const t of filtered) {
+      const amount = Number(t.amount) || 0;
+      if (t.type === TRANSACTION_TYPES.EXPENSE) expense += amount;
+      else if (t.type === TRANSACTION_TYPES.INCOME) income += amount;
+    }
+    return { expense, income };
+  }, [filtered]);
 
   return (
     <div className="space-y-4">
@@ -95,11 +99,11 @@ export function TransactionsView({
             <p className="text-xs text-[#686870] dark:text-[#8e8e96] tabular-nums mt-0.5">
               {toFaDigits(filtered.length)} مورد • هزینه:{' '}
               <span className="text-[#e05a2d] dark:text-[#ee6a3c] font-semibold">
-                {formatMoney(totalFilteredExpense)}
+                {formatMoney(totals.expense)}
               </span>{' '}
               • درآمد:{' '}
               <span className="text-[#0a0a0b] dark:text-[#f5f5f4] font-semibold">
-                {formatMoney(totalFilteredIncome)}
+                {formatMoney(totals.income)}
               </span>{' '}
               تومان
             </p>
@@ -258,4 +262,4 @@ export function TransactionsView({
       )}
     </div>
   );
-}
+});

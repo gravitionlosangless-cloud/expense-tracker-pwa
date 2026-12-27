@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   ArrowLeftRight,
   Briefcase,
@@ -48,12 +49,12 @@ const ICON_MAP = {
   Coins
 };
 
-export function DynamicIcon({ name, className = 'w-5 h-5', style }) {
+export const DynamicIcon = memo(function DynamicIcon({ name, className = 'w-5 h-5', style }) {
   const Icon = ICON_MAP[name] || Tag;
   return <Icon className={className} style={style} strokeWidth={2} />;
-}
+});
 
-export function IconBadge({
+export const IconBadge = memo(function IconBadge({
   icon = 'Tag',
   color = '#64748b',
   size = 'md',
@@ -76,4 +77,4 @@ export function IconBadge({
       <DynamicIcon name={icon} className={s.icon} />
     </div>
   );
-}
+});
