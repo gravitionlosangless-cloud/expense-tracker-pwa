@@ -1,4 +1,4 @@
-import { Fragment, memo, useEffect, useState } from 'react';
+import { Fragment, memo, useEffect, useRef, useState } from 'react';
 import {
   Area,
   Bar,
@@ -190,10 +190,63 @@ function DayBarStrip({ trendData, isDark, activeIndex, pointerHandlers }) {
 export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
   const [trendMode, setTrendMode] = useState('area'); // 'bar' | 'area'
   const [activeIndex, setActiveIndex] = useState(null);
+  const touchPointerRef = useRef(null);
 
   useEffect(() => {
     setActiveIndex(null);
   }, [trendData]);
+
+  // Clear touch selection when the finger lifts outside the chart surface or
+  // the browser cancels the gesture (e.g. starts a vertical scroll).
+  useEffect(() => {
+    const clearTouchSelection = () => {
+      const active = touchPointerRef.current;
+      touchPointerRef.current = null;
+      if (active?.target && active.id != null) {
+        try {
+          if (active.target.hasPointerCapture?.(active.id)) {
+            active.target.releasePointerCapture(active.id);
+          }
+        } catch {
+          // Capture may already have been released by the browser.
+        }
+      }
+      setActiveIndex(null);
+    };
+
+    const handleWindowPointerEnd = (event) => {
+      if (event.pointerType === 'mouse' || !touchPointerRef.current) return;
+      clearTouchSelection();
+    };
+
+    const handleWindowTouchEnd = () => {
+      if (!touchPointerRef.current) return;
+      clearTouchSelection();
+    };
+
+    window.addEventListener('pointerup', handleWindowPointerEnd);
+    window.addEventListener('pointercancel', handleWindowPointerEnd);
+    window.addEventListener('touchend', handleWindowTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleWindowTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerup', handleWindowPointerEnd);
+      window.removeEventListener('pointercancel', handleWindowPointerEnd);
+      window.removeEventListener('touchend', handleWindowTouchEnd);
+      window.removeEventListener('touchcancel', handleWindowTouchEnd);
+      const active = touchPointerRef.current;
+      touchPointerRef.current = null;
+      if (active?.target && active.id != null) {
+        try {
+          if (active.target.hasPointerCapture?.(active.id)) {
+            active.target.releasePointerCapture(active.id);
+          }
+        } catch {
+          // Capture may already have been released by the browser.
+        }
+      }
+    };
+  }, []);
 
   const safeActiveIndex =
     activeIndex !== null && activeIndex >= 0 && activeIndex < trendData.length
@@ -215,16 +268,56 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
     setActiveIndex(Math.max(0, Math.min(trendData.length - 1, idx)));
   };
 
+  const clearTouchInteraction = (event) => {
+    const active = touchPointerRef.current;
+    touchPointerRef.current = null;
+    const target = event?.currentTarget || active?.target;
+    const pointerId = event?.pointerId ?? active?.id;
+    if (target && pointerId != null) {
+      try {
+        if (target.hasPointerCapture?.(pointerId)) {
+          target.releasePointerCapture(pointerId);
+        }
+      } catch {
+        // Capture may already have been released by the browser.
+      }
+    }
+    setActiveIndex(null);
+  };
+
   const pointerHandlers = {
     onPointerEnter: (event) => {
       if (event.pointerType === 'mouse') updateActiveFromPointer(event);
     },
-    onPointerDown: updateActiveFromPointer,
-    onPointerMove: updateActiveFromPointer,
+    onPointerDown: (event) => {
+      if (event.pointerType !== 'mouse') {
+        touchPointerRef.current = {
+          id: event.pointerId,
+          target: event.currentTarget
+        };
+        try {
+          event.currentTarget.setPointerCapture?.(event.pointerId);
+        } catch {
+          // Fall back to window-level touchend/pointerup listeners.
+        }
+      }
+      updateActiveFromPointer(event);
+    },
+    onPointerMove: (event) => {
+      if (event.pointerType === 'mouse' || touchPointerRef.current) {
+        updateActiveFromPointer(event);
+      }
+    },
     onPointerLeave: (event) => {
       if (event.pointerType === 'mouse') setActiveIndex(null);
     },
-    onPointerCancel: () => setActiveIndex(null)
+    onPointerUp: (event) => {
+      if (event.pointerType === 'mouse') return;
+      clearTouchInteraction(event);
+    },
+    onPointerCancel: (event) => {
+      clearTouchInteraction(event);
+    }
   };
 
   const incomeColor = isDark ? '#f5f5f4' : '#0a0a0b';
