@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   Area,
   Bar,
@@ -21,6 +21,9 @@ import {
 } from 'lucide-react';
 import { formatMoney, formatPercent } from '../utils/persianNumbers';
 
+const PLOT_LEFT = 108; // 8px chart margin + 100px YAxis width
+const PLOT_RIGHT = 8;
+
 function CustomPieTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
@@ -40,21 +43,29 @@ function CustomPieTooltip({ active, payload }) {
   );
 }
 
-function CustomTrendTooltip({ active, payload, label }) {
-  if (!active || !payload?.length) return null;
-  const entries = payload.filter((entry) => !String(entry.name || '').startsWith('__'));
-  if (!entries.length) return null;
+function TrendTooltipCard({ point, isDark }) {
+  if (!point) return null;
+  const rows = [
+    { key: 'expense', name: 'هزینه', value: Number(point.expense) || 0, color: '#ee6a3c' },
+    { key: 'income', name: 'درآمد', value: Number(point.income) || 0, color: isDark ? '#f5f5f4' : '#0a0a0b' }
+  ];
+
   return (
-    <div className="rounded-xl bg-[#121215]/95 text-[#f5f5f4] px-3.5 py-2.5 text-xs shadow-2xl border border-[#2d2d33] backdrop-blur-md space-y-1.5">
-      <div className="font-bold text-[#c9c9cd] border-b border-white/10 pb-1 tabular-nums">{label}</div>
-      {entries.map((entry) => (
-        <div key={entry.name} className="flex items-center justify-between gap-5">
+    <div
+      dir="rtl"
+      className="pointer-events-none min-w-[168px] max-w-[220px] rounded-xl bg-[#121215]/95 text-[#f5f5f4] px-3.5 py-2.5 text-xs shadow-2xl border border-[#2d2d33] backdrop-blur-md space-y-1.5"
+    >
+      <div className="font-bold text-[#c9c9cd] border-b border-white/10 pb-1 tabular-nums">
+        {point.label}
+      </div>
+      {rows.map((row) => (
+        <div key={row.key} className="flex items-center justify-between gap-5">
           <span className="flex items-center gap-1.5 text-[#97979f]">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
-            {entry.name}
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: row.color }} />
+            {row.name}
           </span>
           <span className="font-bold tabular-nums text-[#f5f5f4]">
-            {formatMoney(entry.value, true)}
+            {formatMoney(row.value, true)}
           </span>
         </div>
       ))}
@@ -62,7 +73,7 @@ function CustomTrendTooltip({ active, payload, label }) {
   );
 }
 
-function DayBarStrip({ trendData, isDark }) {
+function DayBarStrip({ trendData, isDark, activeIndex, pointerHandlers }) {
   const rows = (trendData || []).map((point) => ({
     label: point.label,
     income: Number(point.income) || 0,
@@ -71,6 +82,9 @@ function DayBarStrip({ trendData, isDark }) {
 
   if (rows.length === 0) return null;
 
+  const safeActive =
+    activeIndex !== null && activeIndex >= 0 && activeIndex < rows.length ? activeIndex : null;
+  const crosshairLeft = safeActive !== null ? ((safeActive + 0.5) / rows.length) * 100 : 0;
   const maxIncome = Math.max(...rows.map((row) => row.income), 0);
   const maxExpense = Math.max(...rows.map((row) => row.expense), 0);
   const hasExpense = maxExpense > 0;
@@ -80,12 +94,13 @@ function DayBarStrip({ trendData, isDark }) {
     return 16 + 84 * Math.sqrt(Math.min(1, value / max));
   };
 
-  const plotRows = rows.map((row) => ({
-    label: row.label,
-    up: scaleBar(row.income, maxIncome),
-    down: -scaleBar(row.expense, maxExpense),
-    expense: row.expense
-  }));
+  const incomeGradient = isDark
+    ? 'linear-gradient(180deg, #fbfbfc, #b4b4bb)'
+    : 'linear-gradient(180deg, #27272a, #52525b)';
+  const hotGradient = 'linear-gradient(180deg, #ff8a52, #cf4a20)';
+  const coolGradient = isDark
+    ? 'linear-gradient(180deg, #63636c, #3a3a41)'
+    : 'linear-gradient(180deg, #a1a1aa, #71717a)';
 
   return (
     <div className="mt-1">
@@ -94,53 +109,53 @@ function DayBarStrip({ trendData, isDark }) {
         className="relative h-[76px] rounded-[10px] border border-black/[0.06] dark:border-white/[0.055] bg-black/[0.025] dark:bg-black/25 overflow-hidden"
       >
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-black/[0.08] dark:bg-white/[0.12]" />
+
         {hasExpense ? (
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={plotRows} margin={{ top: 6, right: 8, left: 8, bottom: 6 }}>
-              <defs>
-                <linearGradient id="stripIncomeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={isDark ? '#fbfbfc' : '#27272a'} />
-                  <stop offset="100%" stopColor={isDark ? '#b4b4bb' : '#52525b'} />
-                </linearGradient>
-                <linearGradient id="stripHotGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#ff8a52" />
-                  <stop offset="100%" stopColor="#cf4a20" />
-                </linearGradient>
-                <linearGradient id="stripCoolGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={isDark ? '#63636c' : '#a1a1aa'} />
-                  <stop offset="100%" stopColor={isDark ? '#3a3a41' : '#71717a'} />
-                </linearGradient>
-              </defs>
-              <XAxis dataKey="label" hide />
-              <YAxis hide width={100} domain={[-112, 112]} />
-              <Bar
-                dataKey="up"
-                stackId="strip"
-                fill="url(#stripIncomeGrad)"
-                maxBarSize={7}
-                radius={[4, 4, 0, 0]}
-                isAnimationActive={false}
-              />
-              <Bar
-                dataKey="down"
-                stackId="strip"
-                maxBarSize={7}
-                radius={[0, 0, 4, 4]}
-                isAnimationActive={false}
-              >
-                {plotRows.map((row, idx) => {
-                  const hot = row.expense > 0 && row.expense >= hotThreshold;
-                  return (
-                    <Cell
-                      key={`${row.label}-${idx}`}
-                      fill={hot ? 'url(#stripHotGrad)' : 'url(#stripCoolGrad)'}
-                      className={hot ? 'strip-bar-hot' : undefined}
+          <div className="pointer-events-none absolute inset-y-[6px] left-[108px] right-[8px]">
+            {rows.map((row, idx) => {
+              const active = safeActive === idx;
+              const dimmed = safeActive !== null && !active;
+              const up = scaleBar(row.income, maxIncome);
+              const down = scaleBar(row.expense, maxExpense);
+              const hot = row.expense > 0 && row.expense >= hotThreshold;
+              const left = `${((idx + 0.5) / rows.length) * 100}%`;
+              const barClasses = [
+                'strip-bar absolute w-[7px] -translate-x-1/2 rounded-[4px]',
+                active ? 'strip-bar-active' : ''
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <Fragment key={`${row.label}-${idx}`}>
+                  {up > 0 && (
+                    <div
+                      className={barClasses}
+                      style={{
+                        left,
+                        bottom: '50%',
+                        height: `${up * 0.5}%`,
+                        background: incomeGradient,
+                        opacity: dimmed ? 0.35 : 1
+                      }}
                     />
-                  );
-                })}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+                  )}
+                  {down > 0 && (
+                    <div
+                      className={`${barClasses} ${hot ? 'strip-bar-hot' : ''}`}
+                      style={{
+                        left,
+                        top: '50%',
+                        height: `${down * 0.5}%`,
+                        background: hot ? hotGradient : coolGradient,
+                        opacity: dimmed ? 0.4 : 1
+                      }}
+                    />
+                  )}
+                </Fragment>
+              );
+            })}
+          </div>
         ) : (
           <div
             dir="rtl"
@@ -149,6 +164,24 @@ function DayBarStrip({ trendData, isDark }) {
             هزینه‌ای برای نمایش در این بازه نیست
           </div>
         )}
+
+        {safeActive !== null && (
+          <div className="pointer-events-none absolute inset-y-[6px] left-[108px] right-[8px] z-10">
+            <div
+              className="absolute bottom-0 top-0 w-px"
+              style={{
+                left: `${crosshairLeft}%`,
+                backgroundColor: isDark ? 'rgba(245,245,244,0.45)' : 'rgba(10,10,11,0.35)'
+              }}
+            />
+          </div>
+        )}
+
+        <div
+          className="absolute inset-0 z-20 cursor-crosshair select-none"
+          style={{ touchAction: 'pan-y' }}
+          {...pointerHandlers}
+        />
       </div>
     </div>
   );
@@ -156,12 +189,48 @@ function DayBarStrip({ trendData, isDark }) {
 
 export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
   const [trendMode, setTrendMode] = useState('area'); // 'bar' | 'area'
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  useEffect(() => {
+    setActiveIndex(null);
+  }, [trendData]);
+
+  const safeActiveIndex =
+    activeIndex !== null && activeIndex >= 0 && activeIndex < trendData.length
+      ? activeIndex
+      : null;
+  const activePoint = safeActiveIndex !== null ? trendData[safeActiveIndex] : null;
+  const activePercent =
+    safeActiveIndex !== null && trendData.length > 0
+      ? ((safeActiveIndex + 0.5) / trendData.length) * 100
+      : 0;
+  const activeRatio = activePercent / 100;
+
+  const updateActiveFromPointer = (event) => {
+    if (!trendData.length) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const plotWidth = Math.max(1, rect.width - PLOT_LEFT - PLOT_RIGHT);
+    const relative = (event.clientX - rect.left - PLOT_LEFT) / plotWidth;
+    const idx = Math.round(relative * trendData.length - 0.5);
+    setActiveIndex(Math.max(0, Math.min(trendData.length - 1, idx)));
+  };
+
+  const pointerHandlers = {
+    onPointerEnter: (event) => {
+      if (event.pointerType === 'mouse') updateActiveFromPointer(event);
+    },
+    onPointerDown: updateActiveFromPointer,
+    onPointerMove: updateActiveFromPointer,
+    onPointerLeave: (event) => {
+      if (event.pointerType === 'mouse') setActiveIndex(null);
+    },
+    onPointerCancel: () => setActiveIndex(null)
+  };
 
   const incomeColor = isDark ? '#f5f5f4' : '#0a0a0b';
   const expenseColor = '#ee6a3c';
   const gridColor = isDark ? 'rgba(255,255,255,0.055)' : 'rgba(10,10,11,0.07)';
   const tickColor = isDark ? '#7b7b84' : '#686870';
-  const cursorFill = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(10,10,11,0.04)';
   const axisTick = { fill: tickColor, fontSize: 10, fontFamily: 'Vazirmatn' };
 
   return (
@@ -289,10 +358,17 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
             </div>
           ) : (
             <>
-              <div className="w-full h-64 sm:h-72 chart-ribbed" dir="ltr">
+              <div
+                className="relative w-full h-64 sm:h-72 chart-ribbed cursor-crosshair select-none"
+                dir="ltr"
+                style={{ touchAction: 'pan-y' }}
+              >
                 <ResponsiveContainer width="100%" height="100%">
                   {trendMode === 'bar' ? (
-                    <BarChart data={trendData} margin={{ top: 8, right: 8, left: 8, bottom: 4 }}>
+                    <BarChart
+                      data={trendData}
+                      margin={{ top: 8, right: PLOT_RIGHT, left: 8, bottom: 4 }}
+                    >
                       <defs>
                         <linearGradient id="barExpenseGrad" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#ff8a52" />
@@ -318,10 +394,8 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                         axisLine={false}
                         tickLine={false}
                       />
-                      <Tooltip content={<CustomTrendTooltip />} cursor={{ fill: cursorFill }} />
                       <Bar
                         dataKey="expense"
-                        name="هزینه"
                         fill="url(#barExpenseGrad)"
                         radius={[4, 4, 0, 0]}
                         maxBarSize={18}
@@ -330,7 +404,6 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                       />
                       <Bar
                         dataKey="income"
-                        name="درآمد"
                         fill="url(#barIncomeGrad)"
                         radius={[4, 4, 0, 0]}
                         maxBarSize={18}
@@ -341,7 +414,7 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                   ) : (
                     <ComposedChart
                       data={trendData}
-                      margin={{ top: 8, right: 8, left: 8, bottom: 4 }}
+                      margin={{ top: 8, right: PLOT_RIGHT, left: 8, bottom: 4 }}
                     >
                       <defs>
                         <linearGradient id="expAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -413,19 +486,9 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                         axisLine={false}
                         tickLine={false}
                       />
-                      <Tooltip
-                        content={<CustomTrendTooltip />}
-                        cursor={{
-                          stroke: isDark
-                            ? 'rgba(255,255,255,0.12)'
-                            : 'rgba(10,10,11,0.12)',
-                          strokeDasharray: '4 4'
-                        }}
-                      />
                       <Area
                         type="linear"
                         dataKey="expense"
-                        name="__expGrad"
                         stroke="none"
                         fill="url(#expAreaGrad)"
                         fillOpacity={1}
@@ -437,7 +500,6 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                       <Area
                         type="linear"
                         dataKey="income"
-                        name="__incGrad"
                         stroke="none"
                         fill="url(#incAreaGrad)"
                         fillOpacity={1}
@@ -449,7 +511,6 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                       <Area
                         type="linear"
                         dataKey="expense"
-                        name="__expHatch"
                         stroke="none"
                         fill="url(#expHatchPattern)"
                         fillOpacity={1}
@@ -460,7 +521,6 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                       <Area
                         type="linear"
                         dataKey="income"
-                        name="__incHatch"
                         stroke="none"
                         fill="url(#incHatchPattern)"
                         fillOpacity={1}
@@ -475,12 +535,7 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                         stroke={expenseColor}
                         strokeWidth={2.1}
                         dot={false}
-                        activeDot={{
-                          r: 4,
-                          fill: expenseColor,
-                          stroke: isDark ? '#0d0d0f' : '#ffffff',
-                          strokeWidth: 2
-                        }}
+                        activeDot={false}
                         isAnimationActive
                         animationDuration={700}
                       />
@@ -491,21 +546,57 @@ export function ChartsSection({ categoryBreakdown, trendData, isDark = true }) {
                         stroke={incomeColor}
                         strokeWidth={2.3}
                         dot={false}
-                        activeDot={{
-                          r: 4,
-                          fill: incomeColor,
-                          stroke: isDark ? '#0d0d0f' : '#ffffff',
-                          strokeWidth: 2
-                        }}
+                        activeDot={false}
                         isAnimationActive
                         animationDuration={800}
                       />
                     </ComposedChart>
                   )}
                 </ResponsiveContainer>
+
+                {activePoint && (
+                  <div className="pointer-events-none absolute inset-y-0 left-[108px] right-[8px] z-20">
+                    <div
+                      className="absolute bottom-7 right-0 top-2"
+                      style={{
+                        left: `${activePercent}%`,
+                        background: isDark
+                          ? 'linear-gradient(90deg, rgba(7,7,8,0.2), rgba(7,7,8,0.46))'
+                          : 'linear-gradient(90deg, rgba(244,244,242,0.24), rgba(244,244,242,0.5))'
+                      }}
+                    />
+                    <div
+                      className="absolute bottom-7 top-2 w-px"
+                      style={{
+                        left: `${activePercent}%`,
+                        backgroundColor: isDark
+                          ? 'rgba(245,245,244,0.5)'
+                          : 'rgba(10,10,11,0.35)'
+                      }}
+                    />
+                    <div
+                      className={`absolute top-2 ${
+                        activeRatio <= 0.5 ? 'right-0' : 'left-0'
+                      }`}
+                    >
+                      <TrendTooltipCard point={activePoint} isDark={isDark} />
+                    </div>
+                  </div>
+                )}
+
+                <div
+                  className="absolute inset-0 z-30 cursor-crosshair select-none"
+                  style={{ touchAction: 'pan-y' }}
+                  {...pointerHandlers}
+                />
               </div>
 
-              <DayBarStrip trendData={trendData} isDark={isDark} />
+              <DayBarStrip
+                trendData={trendData}
+                isDark={isDark}
+                activeIndex={safeActiveIndex}
+                pointerHandlers={pointerHandlers}
+              />
             </>
           )}
 

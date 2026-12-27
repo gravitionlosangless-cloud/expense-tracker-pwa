@@ -283,7 +283,7 @@
   -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 92%);
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 92%);
 }
-.chart-ribbed > div {
+.chart-ribbed > .recharts-responsive-container {
   position: relative;
   z-index: 1;
 }
@@ -292,9 +292,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Soft ember halo for the hottest expense bars in the daily strip */
+/* Soft ember halo for the hottest bars, plus highlight for the hovered point */
+.strip-bar {
+  transition: opacity 140ms ease, filter 140ms ease;
+}
+
 .strip-bar-hot {
   filter: drop-shadow(0 0 5px rgba(238, 106, 60, 0.45));
+}
+
+.strip-bar-active {
+  filter: drop-shadow(0 0 8px rgba(245, 245, 244, 0.4));
+}
+
+.strip-bar-hot.strip-bar-active {
+  filter: drop-shadow(0 0 9px rgba(238, 106, 60, 0.72));
 }
 
 /* Animations */
