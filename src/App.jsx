@@ -17,7 +17,8 @@ import {
   TRANSACTION_TYPES,
   createSampleTransactions,
   generateId,
-  normalizeCategories
+  normalizeCategories,
+  normalizeQuickButtons
 } from './data/defaults';
 import { sheetsApi } from './services/sheetsApi';
 import { storage } from './services/storage';
@@ -130,8 +131,6 @@ export default function App() {
       root.classList.remove('dark');
     }
     storage.setTheme(theme);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#070708' : '#f4f4f2');
   }, [theme]);
 
   // Persist local cache whenever data changes
@@ -219,7 +218,7 @@ export default function App() {
             setCategories(normalizeCategories(res.config.categories));
           }
           if (Array.isArray(res.config.quickButtons)) {
-            setQuickButtons(res.config.quickButtons);
+            setQuickButtons(normalizeQuickButtons(res.config.quickButtons));
           }
           if (Array.isArray(res.config.accounts) && res.config.accounts.length > 0) {
             setAccounts(res.config.accounts);
@@ -706,7 +705,7 @@ export default function App() {
       return {
         label: 'آفلاین',
         icon: CloudOff,
-        cls: 'text-[#b88725] dark:text-[#d9a441] bg-[#d9a441]/10 border-[#d9a441]/25'
+        cls: 'text-[#686870] dark:text-[#97979f] bg-black/[0.04] dark:bg-[#121215] border-black/10 dark:border-[#1d1d21]'
       };
     }
     if (isSyncing) {
@@ -721,7 +720,7 @@ export default function App() {
       return {
         label: `${toFaDigits(pendingQueue.length)} در صف`,
         icon: RefreshCw,
-        cls: 'text-[#e05a2d] dark:text-[#ee6a3c] bg-[#ee6a3c]/10 border-[#ee6a3c]/25'
+        cls: 'text-[#3f3f46] dark:text-[#c9c9cd] bg-black/[0.05] dark:bg-white/[0.07] border-black/10 dark:border-white/12'
       };
     }
     return {
@@ -737,7 +736,7 @@ export default function App() {
   return (
     <div className="min-h-screen app-bg flex flex-col">
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 pt-safe backdrop-blur-xl bg-[#f4f4f2]/80 dark:bg-[#070708]/82 border-b border-black/[0.07] dark:border-white/[0.075]">
+      <header className="sticky top-0 z-30 pt-safe bg-[#f4f4f2] dark:bg-[#070708] border-b border-black/[0.07] dark:border-white/[0.075]">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           {/* Two-tone Brand Wordmark (Adex style) */}
           <button
@@ -745,7 +744,7 @@ export default function App() {
             onClick={() => setActiveTab('dashboard')}
             className="flex items-center gap-2.5 shrink-0 group"
           >
-            <div className="brand-mark-tile w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+            <div className="brand-mark-tile w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 text-[#f5f5f4] transition-transform group-hover:scale-105">
               <BrandMark className="w-5 h-5" />
             </div>
             <div className="text-right flex items-baseline gap-1.5">
@@ -770,7 +769,7 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] text-xs font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-[#ee6a3c]/12 text-[#ee6a3c] border border-[#ee6a3c]/25'
+                      ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border border-black/[0.08] dark:border-white/[0.09]'
                       : 'text-[#686870] dark:text-[#8e8e96] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] border border-transparent'
                   }`}
                 >
@@ -799,7 +798,7 @@ export default function App() {
               className="w-9 h-9 rounded-[10px] flex items-center justify-center border border-black/[0.09] dark:border-[#1d1d21] bg-white/70 dark:bg-[#0d0d0f] text-[#52525b] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42] transition-colors"
               title="تغییر حالت روشن / تاریک"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#d9a441]" /> : <Moon className="w-4 h-4" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#c9c9cd]" /> : <Moon className="w-4 h-4 text-[#3f3f46]" />}
             </button>
 
             <button
@@ -817,7 +816,7 @@ export default function App() {
         <div className="h-[1px] w-full bg-transparent overflow-hidden">
           <div
             ref={scrollProgressRef}
-            className="h-full w-full origin-right bg-gradient-to-l from-[#ee6a3c] via-[#f5f5f4]/70 to-transparent"
+            className="h-full w-full origin-right bg-gradient-to-l from-[#0a0a0b] via-[#0a0a0b]/40 to-transparent dark:from-[#f5f5f4] dark:via-[#f5f5f4]/45"
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
@@ -913,7 +912,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-[#f4f4f2]/92 dark:bg-[#070708]/95 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-[#f4f4f2] dark:bg-[#070708] border-t border-black/[0.08] dark:border-white/[0.08]">
         <div className="max-w-lg mx-auto px-3 h-16 grid grid-cols-5 items-center">
           {navItems.slice(0, 2).map((item) => {
             const Icon = item.icon;
@@ -924,10 +923,10 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] transition-colors ${
+                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] border transition-colors ${
                   active
-                    ? 'text-[#ee6a3c] bg-[#ee6a3c]/12'
-                    : 'text-[#686870] dark:text-[#8e8e96]'
+                    ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border-black/[0.07] dark:border-white/[0.09]'
+                    : 'border-transparent text-[#686870] dark:text-[#8e8e96]'
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />
@@ -941,7 +940,7 @@ export default function App() {
             <button
               type="button"
               onClick={openNewTx}
-              className="nav-fab -mt-7 w-14 h-14 rounded-full bg-[#ee6a3c] text-white border-[3px] border-[#f4f4f2] dark:border-[#070708] flex items-center justify-center active:scale-95 transition-transform"
+              className="-mt-7 w-14 h-14 rounded-full bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b] border-[3px] border-[#f4f4f2] dark:border-[#070708] flex items-center justify-center active:scale-95 transition-transform"
               aria-label="ثبت تراکنش جدید"
             >
               <Plus className="w-6 h-6" strokeWidth={2.6} />
@@ -957,10 +956,10 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] transition-colors ${
+                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] border transition-colors ${
                   active
-                    ? 'text-[#ee6a3c] bg-[#ee6a3c]/12'
-                    : 'text-[#686870] dark:text-[#8e8e96]'
+                    ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border-black/[0.07] dark:border-white/[0.09]'
+                    : 'border-transparent text-[#686870] dark:text-[#8e8e96]'
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />

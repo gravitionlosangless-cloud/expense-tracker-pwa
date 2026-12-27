@@ -17,8 +17,8 @@
   <rect width="512" height="512" rx="116" fill="url(#glow)"/>
   <rect width="512" height="512" rx="116" fill="url(#ribs)"/>
   <rect x="1" y="1" width="510" height="510" rx="115" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
-  <!-- Minimal ember line mark: wallet + clasp -->
-  <rect x="136" y="172" width="240" height="168" rx="46" fill="none" stroke="#ee6a3c" stroke-width="24"/>
-  <path d="M376 222h-62a34 34 0 0 0 0 68h62" fill="none" stroke="#ee6a3c" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="326" cy="256" r="13" fill="#ee6a3c"/>
+  <!-- Minimal monochrome line mark: wallet + clasp -->
+  <rect x="136" y="172" width="240" height="168" rx="46" fill="none" stroke="#f5f5f4" stroke-width="24"/>
+  <path d="M376 222h-62a34 34 0 0 0 0 68h62" fill="none" stroke="#f5f5f4" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="326" cy="256" r="13" fill="#f5f5f4"/>
 </svg>

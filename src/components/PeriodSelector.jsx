@@ -28,7 +28,7 @@ export const PeriodSelector = memo(function PeriodSelector({
               onClick={() => onPeriodChange(opt.id)}
               className={`py-2 px-2 rounded-[9px] text-xs sm:text-[13px] font-semibold border transition-all duration-200 ${
                 active
-                  ? 'bg-white dark:bg-[#1a1a1f] text-[#ee6a3c] border-[#ee6a3c]/35 shadow-sm'
+                  ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border-black/[0.08] dark:border-white/[0.09]'
                   : 'text-[#686870] dark:text-[#8e8e96] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] border-transparent'
               }`}
             >

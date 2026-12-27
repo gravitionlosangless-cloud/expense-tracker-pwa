@@ -97,7 +97,7 @@ export const JalaliDatePicker = memo(function JalaliDatePicker({ value, onChange
           onClick={() => setOpen(false)}
         >
           <div
-            className="w-full max-w-xs rounded-[20px] bg-white dark:bg-[#0d0d0f] border border-black/10 dark:border-[#2d2d33] shadow-2xl p-4 animate-pop-in"
+            className="w-full max-w-xs rounded-[20px] bg-white dark:bg-[#101012] border border-black/10 dark:border-white/[0.09] shadow-2xl p-4 animate-pop-in"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
@@ -158,7 +158,7 @@ export const JalaliDatePicker = memo(function JalaliDatePicker({ value, onChange
                       isSelected
                         ? 'bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b] shadow-sm'
                         : isToday
-                        ? 'bg-[#ee6a3c]/14 text-[#e05a2d] dark:text-[#ee6a3c] ring-1 ring-[#ee6a3c]/40'
+                        ? 'bg-black/[0.05] dark:bg-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4] ring-1 ring-black/15 dark:ring-white/20'
                         : 'text-[#3f3f46] dark:text-[#c9c9cd] hover:bg-black/5 dark:hover:bg-white/[0.06]'
                     }`}
                   >
@@ -175,7 +175,7 @@ export const JalaliDatePicker = memo(function JalaliDatePicker({ value, onChange
                   onChange(todayStr);
                   setOpen(false);
                 }}
-                className="flex-1 py-2 rounded-[10px] text-xs font-semibold bg-[#ee6a3c]/12 text-[#e05a2d] dark:text-[#ee6a3c] hover:bg-[#ee6a3c]/20 transition-colors"
+                className="flex-1 py-2 rounded-[10px] text-xs font-semibold bg-black/[0.05] dark:bg-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4] hover:bg-black/[0.09] dark:hover:bg-white/[0.12] transition-colors"
               >
                 امروز
               </button>

@@ -56,7 +56,7 @@ export const DynamicIcon = memo(function DynamicIcon({ name, className = 'w-5 h-
 
 export const IconBadge = memo(function IconBadge({
   icon = 'Tag',
-  color = '#64748b',
+  color = '#a1a1aa',
   size = 'md',
   className = ''
 }) {

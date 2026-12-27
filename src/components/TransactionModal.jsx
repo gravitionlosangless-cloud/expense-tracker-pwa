@@ -29,19 +29,19 @@ const TYPE_OPTIONS = [
     value: TRANSACTION_TYPES.EXPENSE,
     label: 'هزینه',
     icon: ArrowUpRight,
-    activeClass: 'bg-[#ee6a3c] text-white shadow-lg shadow-[#ee6a3c]/25'
+    activeClass: 'bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b]'
   },
   {
     value: TRANSACTION_TYPES.INCOME,
     label: 'درآمد',
     icon: ArrowDownLeft,
-    activeClass: 'bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b] shadow-lg'
+    activeClass: 'bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b]'
   },
   {
     value: TRANSACTION_TYPES.TRANSFER,
     label: 'کارت‌به‌کارت',
     icon: ArrowLeftRight,
-    activeClass: 'bg-[#6f9bea] text-[#0a0a0b] shadow-lg shadow-[#6f9bea]/20'
+    activeClass: 'bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b]'
   }
 ];
 
@@ -181,7 +181,7 @@ export const TransactionModal = memo(function TransactionModal({
         target: tx.target,
         account: tx.account,
         icon: selectedCat?.icon || 'Tag',
-        color: selectedCat?.color || '#ee6a3c'
+        color: selectedCat?.color || '#a1a1aa'
       });
     }
 
@@ -194,14 +194,14 @@ export const TransactionModal = memo(function TransactionModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[24px] sm:rounded-[20px] bg-[#f8f8f6] dark:bg-[#0d0d0f] border-t sm:border border-black/10 dark:border-[#2d2d33] shadow-2xl animate-slide-up"
+        className="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[24px] sm:rounded-[20px] bg-white dark:bg-[#101012] border-t sm:border border-black/10 dark:border-white/[0.09] shadow-2xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sm:hidden flex justify-center pt-2.5">
           <div className="w-10 h-1 rounded-full bg-black/15 dark:bg-white/20" />
         </div>
 
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-[#f8f8f6]/92 dark:bg-[#0d0d0f]/92 backdrop-blur-md border-b border-black/[0.07] dark:border-[#1d1d21]">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-[#101012] border-b border-black/[0.07] dark:border-white/[0.07]">
           <h3 className="text-base font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
             {editingTx ? 'ویرایش تراکنش' : 'ثبت تراکنش جدید'}
           </h3>
@@ -239,7 +239,7 @@ export const TransactionModal = memo(function TransactionModal({
           </div>
 
           {/* Amount */}
-          <div className="rounded-[16px] p-4 bg-white dark:bg-[#121215] border border-black/10 dark:border-[#1d1d21]">
+          <div className="rounded-[16px] p-4 bg-black/[0.025] dark:bg-[#141417] border border-black/10 dark:border-white/[0.07]">
             <label className="block text-xs font-medium text-[#7b7b84] mb-1">
               مبلغ (به تومان)
             </label>
@@ -262,7 +262,7 @@ export const TransactionModal = memo(function TransactionModal({
               </span>
             </div>
             {words && (
-              <p className="mt-2 text-xs font-medium text-[#e05a2d] dark:text-[#ee6a3c] min-h-[1rem]">
+              <p className="mt-2 text-xs font-medium text-[#686870] dark:text-[#97979f] min-h-[1rem]">
                 {words}
               </p>
             )}
@@ -281,7 +281,7 @@ export const TransactionModal = memo(function TransactionModal({
                 <button
                   type="button"
                   onClick={() => setAmountRaw('')}
-                  className="shrink-0 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold text-[#e05a2d] dark:text-[#ee6a3c] hover:bg-[#ee6a3c]/10"
+                  className="shrink-0 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold text-[#686870] dark:text-[#97979f] hover:bg-black/5 dark:hover:bg-white/[0.06]"
                 >
                   پاک کردن
                 </button>
@@ -290,7 +290,7 @@ export const TransactionModal = memo(function TransactionModal({
           </div>
 
           {error && (
-            <div className="text-xs font-semibold text-[#e05a2d] dark:text-[#ee6a3c] bg-[#ee6a3c]/10 px-3 py-2 rounded-[10px] border border-[#ee6a3c]/25">
+            <div className="text-xs font-semibold text-[#0a0a0b] dark:text-[#f5f5f4] bg-black/[0.05] dark:bg-white/[0.07] px-3 py-2 rounded-[10px] border border-black/15 dark:border-white/15">
               {error}
             </div>
           )}
@@ -443,18 +443,18 @@ export const TransactionModal = memo(function TransactionModal({
               onClick={() => setAlsoQuickAdd((v) => !v)}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[12px] border text-xs font-semibold transition-all ${
                 alsoQuickAdd
-                  ? 'border-[#ee6a3c]/40 bg-[#ee6a3c]/12 text-[#e05a2d] dark:text-[#ee6a3c]'
+                  ? 'border-black/20 dark:border-white/20 bg-black/[0.05] dark:bg-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4]'
                   : 'border-black/10 dark:border-[#1d1d21] text-[#686870] dark:text-[#97979f] hover:bg-black/[0.03] dark:hover:bg-[#121215]'
               }`}
             >
               <span className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#ee6a3c]" />
+                <Zap className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
                 افزودن همزمان به دکمه‌های ثبت سریع
               </span>
               <span
                 className={`w-5 h-5 rounded-full flex items-center justify-center border ${
                   alsoQuickAdd
-                    ? 'bg-[#ee6a3c] border-[#ee6a3c] text-white'
+                    ? 'bg-[#0a0a0b] border-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:border-[#f5f5f4] dark:text-[#0a0a0b]'
                     : 'border-black/20 dark:border-[#3a3a42]'
                 }`}
               >
@@ -473,7 +473,7 @@ export const TransactionModal = memo(function TransactionModal({
                     onDelete(editingTx.id);
                     onClose();
                   }}
-                  className="px-4 py-3 rounded-[12px] bg-[#ee6a3c] text-white text-sm font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
+                  className="px-4 py-3 rounded-[12px] bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b] text-sm font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5"
                 >
                   <Trash2 className="w-4 h-4" />
                   تأیید حذف
@@ -482,7 +482,7 @@ export const TransactionModal = memo(function TransactionModal({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="p-3 rounded-[12px] bg-[#ee6a3c]/12 border border-[#ee6a3c]/25 text-[#e05a2d] dark:text-[#ee6a3c] hover:bg-[#ee6a3c]/20 transition-colors"
+                  className="p-3 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-[#686870] dark:text-[#97979f] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] transition-colors"
                   title="حذف تراکنش"
                 >
                   <Trash2 className="w-5 h-5" />

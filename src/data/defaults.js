@@ -32,22 +32,22 @@ export const ICON_OPTIONS = [
 ];
 
 export const COLOR_OPTIONS = [
-  '#ee6a3c', // ember
-  '#06b6d4', // cyan
-  '#3b82f6', // blue
+  '#a1a1aa', // zinc
+  '#d4d4d8', // silver
+  '#94a3b8', // slate
+  '#64748b', // slate-dark
+  '#60a5fa', // blue
+  '#38bdf8', // sky
+  '#3b82f6', // blue-vivid
   '#6366f1', // indigo
   '#8b5cf6', // violet
+  '#a78bfa', // violet-light
   '#ec4899', // pink
-  '#f43f5e', // rose
-  '#ef4444', // red
-  '#f97316', // orange
-  '#f59e0b', // amber
-  '#eab308', // gold
-  '#64748b'  // slate
+  '#f43f5e'  // rose
 ];
 
 // Legacy palette tokens from older backups, matched numerically and remapped
-// to the current ember theme when old local data is loaded.
+// to the neutral Goadex palette when old local data is loaded.
 const LEGACY_PALETTE = [
   [16, 185, 129],
   [5, 150, 105],
@@ -60,9 +60,20 @@ const LEGACY_PALETTE = [
 const LEGACY_COLOR_REMAP = Object.fromEntries([
   ...LEGACY_PALETTE.map(([r, g, b]) => [
     `#${[r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('')}`,
-    '#ee6a3c'
+    '#94a3b8'
   ]),
-  ['#84cc16', '#eab308']
+  ['#84cc16', '#a1a1aa'],
+  ['#ee6a3c', '#a1a1aa'],
+  ['#f97316', '#a1a1aa'],
+  ['#f59e0b', '#a1a1aa'],
+  ['#eab308', '#a1a1aa'],
+  ['#b45309', '#94a3b8'],
+  ['#d97706', '#a1a1aa'],
+  ['#ea580c', '#a1a1aa'],
+  ['#fb923c', '#a1a1aa'],
+  ['#fbbf24', '#a1a1aa'],
+  ['#facc15', '#a1a1aa'],
+  ['#fde047', '#a1a1aa']
 ]);
 
 export function normalizeThemeColor(color) {
@@ -75,26 +86,31 @@ export function normalizeCategories(list) {
   return list.map((cat) => ({ ...cat, color: normalizeThemeColor(cat.color) }));
 }
 
+export function normalizeQuickButtons(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map((btn) => ({ ...btn, color: normalizeThemeColor(btn.color) }));
+}
+
 export const DEFAULT_CATEGORIES = [
   // Expense categories
-  { id: 'cat-food', name: 'خوراک و رستوران', type: 'هزینه', icon: 'Utensils', color: '#f97316' },
-  { id: 'cat-coffee', name: 'کافه و قهوه', type: 'هزینه', icon: 'Coffee', color: '#b45309' },
-  { id: 'cat-transport', name: 'رفت‌وآمد و اسنپ', type: 'هزینه', icon: 'Car', color: '#06b6d4' },
-  { id: 'cat-grocery', name: 'خرید روزانه', type: 'هزینه', icon: 'ShoppingBag', color: '#eab308' },
-  { id: 'cat-bills', name: 'قبوض و اینترنت', type: 'هزینه', icon: 'Zap', color: '#f59e0b' },
+  { id: 'cat-food', name: 'خوراک و رستوران', type: 'هزینه', icon: 'Utensils', color: '#f43f5e' },
+  { id: 'cat-coffee', name: 'کافه و قهوه', type: 'هزینه', icon: 'Coffee', color: '#94a3b8' },
+  { id: 'cat-transport', name: 'رفت‌وآمد و اسنپ', type: 'هزینه', icon: 'Car', color: '#60a5fa' },
+  { id: 'cat-grocery', name: 'خرید روزانه', type: 'هزینه', icon: 'ShoppingBag', color: '#a78bfa' },
+  { id: 'cat-bills', name: 'قبوض و اینترنت', type: 'هزینه', icon: 'Zap', color: '#64748b' },
   { id: 'cat-home', name: 'اجاره و مسکن', type: 'هزینه', icon: 'Home', color: '#8b5cf6' },
-  { id: 'cat-health', name: 'سلامت و دارو', type: 'هزینه', icon: 'HeartPulse', color: '#f43f5e' },
-  { id: 'cat-clothes', name: 'پوشاک', type: 'هزینه', icon: 'Shirt', color: '#ec4899' },
+  { id: 'cat-health', name: 'سلامت و دارو', type: 'هزینه', icon: 'HeartPulse', color: '#ec4899' },
+  { id: 'cat-clothes', name: 'پوشاک', type: 'هزینه', icon: 'Shirt', color: '#e879f9' },
   { id: 'cat-fun', name: 'تفریح و ورزش', type: 'هزینه', icon: 'Gamepad2', color: '#6366f1' },
   { id: 'cat-edu', name: 'آموزش', type: 'هزینه', icon: 'GraduationCap', color: '#3b82f6' },
   { id: 'cat-gift', name: 'هدیه و کمک', type: 'هزینه', icon: 'Gift', color: '#e11d48' },
-  { id: 'cat-other-exp', name: 'سایر', type: 'هزینه', icon: 'Tag', color: '#64748b' },
+  { id: 'cat-other-exp', name: 'سایر', type: 'هزینه', icon: 'Tag', color: '#71717a' },
 
   // Income categories
-  { id: 'cat-salary', name: 'حقوق', type: 'درآمد', icon: 'Wallet', color: '#ee6a3c' },
-  { id: 'cat-freelance', name: 'پروژه و فریلنس', type: 'درآمد', icon: 'Briefcase', color: '#06b6d4' },
+  { id: 'cat-salary', name: 'حقوق', type: 'درآمد', icon: 'Wallet', color: '#d4d4d8' },
+  { id: 'cat-freelance', name: 'پروژه و فریلنس', type: 'درآمد', icon: 'Briefcase', color: '#38bdf8' },
   { id: 'cat-invest', name: 'سرمایه‌گذاری و سود', type: 'درآمد', icon: 'TrendingUp', color: '#8b5cf6' },
-  { id: 'cat-other-inc', name: 'سایر درآمدها', type: 'درآمد', icon: 'Coins', color: '#eab308' },
+  { id: 'cat-other-inc', name: 'سایر درآمدها', type: 'درآمد', icon: 'Coins', color: '#cbd5e1' },
 
   // Transfer category
   { id: 'cat-transfer', name: 'کارت‌به‌کارت', type: 'کارت‌به‌کارت', icon: 'ArrowLeftRight', color: '#3b82f6' }
@@ -117,7 +133,7 @@ export const DEFAULT_QUICK_BUTTONS = [
     target: 'کافه',
     account: 'بلوبانک',
     icon: 'Coffee',
-    color: '#b45309'
+    color: '#94a3b8'
   },
   {
     id: 'qb-snapp',
@@ -128,7 +144,7 @@ export const DEFAULT_QUICK_BUTTONS = [
     target: 'اسنپ',
     account: 'بلوبانک',
     icon: 'Car',
-    color: '#06b6d4'
+    color: '#60a5fa'
   },
   {
     id: 'qb-bread',
@@ -139,7 +155,7 @@ export const DEFAULT_QUICK_BUTTONS = [
     target: 'نانوایی',
     account: 'کیف پول نقدی',
     icon: 'Croissant',
-    color: '#f59e0b'
+    color: '#cbd5e1'
   },
   {
     id: 'qb-lunch',
@@ -150,7 +166,7 @@ export const DEFAULT_QUICK_BUTTONS = [
     target: 'رستوران',
     account: 'کارت ملت',
     icon: 'Utensils',
-    color: '#f97316'
+    color: '#f43f5e'
   }
 ];
 

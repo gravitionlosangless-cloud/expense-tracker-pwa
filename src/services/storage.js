@@ -2,7 +2,8 @@ import {
   DEFAULT_ACCOUNTS,
   DEFAULT_CATEGORIES,
   DEFAULT_QUICK_BUTTONS,
-  normalizeCategories
+  normalizeCategories,
+  normalizeQuickButtons
 } from '../data/defaults';
 
 const KEYS = {
@@ -50,7 +51,8 @@ export const storage = {
 
   getQuickButtons: () => {
     const saved = readJSON(KEYS.QUICK_BUTTONS, null);
-    return Array.isArray(saved) ? saved : DEFAULT_QUICK_BUTTONS;
+    if (Array.isArray(saved)) return normalizeQuickButtons(saved);
+    return DEFAULT_QUICK_BUTTONS.map((btn) => ({ ...btn }));
   },
   setQuickButtons: (list) => writeJSON(KEYS.QUICK_BUTTONS, list),
 

@@ -25,7 +25,7 @@ function WeekdayTooltip({ active, payload, label }) {
   return (
     <div className="rounded-xl bg-[#121215]/95 text-[#f5f5f4] px-3.5 py-2.5 text-xs shadow-2xl border border-[#2d2d33]">
       <div className="font-bold text-[#c9c9cd]">{label}</div>
-      <div className="tabular-nums mt-1 font-bold text-[#ee6a3c]">
+      <div className="tabular-nums mt-1 font-bold text-[#f5f5f4]">
         {formatMoney(payload[0].value, true)}
       </div>
     </div>
@@ -147,12 +147,6 @@ export const ReportsView = memo(function ReportsView({
         <div className="w-full h-60" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weekdayData} margin={{ top: 6, right: 8, left: 10, bottom: 2 }}>
-              <defs>
-                <linearGradient id="weekdayBarGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#ff8a52" />
-                  <stop offset="100%" stopColor="#cf4a20" />
-                </linearGradient>
-              </defs>
               <CartesianGrid stroke={gridColor} vertical={false} />
               <XAxis
                 dataKey="name"
@@ -170,7 +164,7 @@ export const ReportsView = memo(function ReportsView({
               <Tooltip content={<WeekdayTooltip />} cursor={{ fill: cursorFill }} />
               <Bar
                 dataKey="amount"
-                fill="url(#weekdayBarGrad)"
+                fill={isDark ? '#d4d4d8' : '#3f3f46'}
                 radius={[4, 4, 0, 0]}
                 maxBarSize={26}
                 isAnimationActive
@@ -228,7 +222,7 @@ export const ReportsView = memo(function ReportsView({
         {/* Top Merchants & Recipients */}
         <section className="glass-card glass-card-hover rounded-[18px] p-4 sm:p-5">
           <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] mb-4 flex items-center gap-2">
-            <Store className="w-4 h-4 text-[#ee6a3c]" />
+            <Store className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
             بیشترین فروشگاه‌ها و گیرنده‌های کارت‌به‌کارت
           </h3>
           {topTargets.length === 0 ? (
@@ -248,7 +242,7 @@ export const ReportsView = memo(function ReportsView({
                         {item.name}
                       </span>
                       {item.hasTransfer && (
-                        <Users className="w-3 h-3 text-[#6f9bea] shrink-0" title="شامل کارت‌به‌کارت" />
+                        <Users className="w-3 h-3 text-[#686870] dark:text-[#97979f] shrink-0" title="شامل کارت‌به‌کارت" />
                       )}
                       <span className="text-[10px] text-[#7b7b84] shrink-0 tabular-nums">
                         {toFaDigits(item.count)} بار
@@ -260,7 +254,7 @@ export const ReportsView = memo(function ReportsView({
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.06] overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${item.hasTransfer ? 'bg-[#6f9bea]' : 'bg-[#ee6a3c]'}`}
+                      className={`h-full rounded-full ${item.hasTransfer ? 'bg-[#0a0a0b]/45 dark:bg-[#f5f5f4]/45' : 'bg-[#0a0a0b]/80 dark:bg-[#f5f5f4]/80'}`}
                       style={{ width: `${Math.max(4, (item.amount / maxTargetAmount) * 100)}%` }}
                     />
                   </div>
@@ -283,7 +277,7 @@ export const ReportsView = memo(function ReportsView({
             {accountSummary.map((acc) => (
               <div
                 key={acc.name}
-                className="p-4 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] hover:border-black/15 dark:hover:border-white/[0.14] transition-colors space-y-2.5"
+                className="p-4 rounded-[14px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.06] hover:border-black/15 dark:hover:border-white/[0.13] transition-colors space-y-2.5"
               >
                 <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">{acc.name}</div>
                 <div className="flex justify-between text-xs border-t border-black/[0.06] dark:border-white/[0.06] pt-2">
@@ -294,14 +288,14 @@ export const ReportsView = memo(function ReportsView({
                 </div>
                 <div className="flex justify-between text-xs">
                   <span className="text-[#7b7b84]">هزینه</span>
-                  <span className="font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums">
+                  <span className="font-bold text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums">
                     −{formatMoney(acc.expense, true)}
                   </span>
                 </div>
                 {acc.transfer > 0 && (
                   <div className="flex justify-between text-xs">
                     <span className="text-[#7b7b84]">کارت‌به‌کارت</span>
-                    <span className="font-bold text-[#4a7cd6] dark:text-[#6f9bea] tabular-nums">
+                    <span className="font-bold text-[#52525b] dark:text-[#c9c9cd] tabular-nums">
                       {formatMoney(acc.transfer, true)}
                     </span>
                   </div>

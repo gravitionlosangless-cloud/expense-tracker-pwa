@@ -142,7 +142,7 @@ function DayBarStrip({ trendData, isDark, activeIndex, pointerHandlers }) {
                   )}
                   {down > 0 && (
                     <div
-                      className={`${barClasses} ${hot ? 'strip-bar-hot' : ''}`}
+                      className={barClasses}
                       style={{
                         left,
                         top: '50%',
@@ -240,7 +240,7 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
         <div className="lg:col-span-2 glass-card glass-card-hover rounded-[18px] p-4 sm:p-5 flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
-              <PieChartIcon className="w-4 h-4 text-[#ee6a3c]" />
+              <PieChartIcon className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
               سهم هزینه‌ها{' '}
               <span className="text-[#7b7b84] font-medium text-xs">به تفکیک دسته</span>
             </h3>
@@ -330,7 +330,7 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
                 onClick={() => setTrendMode('bar')}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold border transition-all ${
                   trendMode === 'bar'
-                    ? 'bg-white dark:bg-[#222227] text-[#ee6a3c] border-[#ee6a3c]/30 shadow-sm'
+                    ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border-black/[0.08] dark:border-white/[0.09]'
                     : 'border-transparent text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
                 }`}
               >
@@ -342,7 +342,7 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
                 onClick={() => setTrendMode('area')}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold border transition-all ${
                   trendMode === 'area'
-                    ? 'bg-white dark:bg-[#222227] text-[#ee6a3c] border-[#ee6a3c]/30 shadow-sm'
+                    ? 'bg-white dark:bg-[#1c1c20] text-[#0a0a0b] dark:text-[#f5f5f4] border-black/[0.08] dark:border-white/[0.09]'
                     : 'border-transparent text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
                 }`}
               >

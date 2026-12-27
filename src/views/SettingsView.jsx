@@ -215,7 +215,7 @@ export const SettingsView = memo(function SettingsView({
                 type="button"
                 onClick={onPushAllToSheet}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-[#6f9bea]/30 bg-[#6f9bea]/10 text-[#4a7cd6] dark:text-[#6f9bea] text-xs font-semibold hover:bg-[#6f9bea]/20 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] text-xs font-semibold hover:border-black/25 dark:hover:border-[#3a3a42] disabled:opacity-50"
               >
                 <CloudUpload className="w-4 h-4" />
                 ارسال کامل به شیت
@@ -224,7 +224,7 @@ export const SettingsView = memo(function SettingsView({
                 type="button"
                 onClick={onRebuildReport}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-[#d9a441]/30 bg-[#d9a441]/10 text-[#b88725] dark:text-[#d9a441] text-xs font-semibold hover:bg-[#d9a441]/20 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] text-xs font-semibold hover:border-black/25 dark:hover:border-[#3a3a42] disabled:opacity-50"
               >
                 <RefreshCw className="w-4 h-4" />
                 بازسازی گزارش شیت
@@ -234,7 +234,7 @@ export const SettingsView = memo(function SettingsView({
         </div>
 
         {pendingCount > 0 && (
-          <div className="text-xs text-[#e05a2d] dark:text-[#ee6a3c] bg-[#ee6a3c]/10 border border-[#ee6a3c]/25 px-3 py-2 rounded-[10px]">
+          <div className="text-xs text-[#3f3f46] dark:text-[#c9c9cd] bg-black/[0.04] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 px-3 py-2 rounded-[10px]">
             {toFaDigits(pendingCount)} تغییر آفلاین در صف همگام‌سازی است و با اتصال اینترنت خودکار ارسال می‌شود.
           </div>
         )}
@@ -250,7 +250,7 @@ export const SettingsView = memo(function SettingsView({
             className="w-full flex items-center justify-between p-3 rounded-[12px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.08] dark:border-[#1d1d21] hover:border-black/20 dark:hover:border-[#3a3a42] transition-colors"
           >
             <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0a0a0b] dark:text-[#f5f5f4]">
-              {theme === 'dark' ? <Moon className="w-4 h-4 text-[#9d8bea]" /> : <Sun className="w-4 h-4 text-[#d9a441]" />}
+              {theme === 'dark' ? <Moon className="w-4 h-4 text-[#686870] dark:text-[#97979f]" /> : <Sun className="w-4 h-4 text-[#686870]" />}
               {theme === 'dark' ? 'حالت تاریک فعال است' : 'حالت روشن فعال است'}
             </span>
             <span className="text-xs font-bold text-[#7b7b84]">تغییر</span>
@@ -262,7 +262,7 @@ export const SettingsView = memo(function SettingsView({
             className="w-full flex items-center justify-between p-3 rounded-[12px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.08] dark:border-[#1d1d21] hover:border-black/20 dark:hover:border-[#3a3a42] transition-colors"
           >
             <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0a0a0b] dark:text-[#f5f5f4]">
-              <Zap className="w-4 h-4 text-[#ee6a3c]" />
+              <Zap className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
               مدیریت دکمه‌های ثبت سریع
             </span>
             <span className="text-xs font-bold text-[#7b7b84]">ویرایش</span>
@@ -296,7 +296,7 @@ export const SettingsView = memo(function SettingsView({
       {/* Accounts / Cards Management */}
       <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-3.5 animate-rise delay-3">
         <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
-          <CreditCard className="w-4 h-4 text-[#6f9bea]" />
+          <CreditCard className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
           مدیریت حساب‌ها و کارت‌های بانکی
         </h3>
 
@@ -327,7 +327,7 @@ export const SettingsView = memo(function SettingsView({
                 <button
                   type="button"
                   onClick={() => onAccountsChange(accounts.filter((a) => a !== acc))}
-                  className="text-[#7b7b84] hover:text-[#ee6a3c]"
+                  className="text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -340,7 +340,7 @@ export const SettingsView = memo(function SettingsView({
       {/* Categories Management */}
       <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-4 animate-rise delay-3">
         <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
-          <Tag className="w-4 h-4 text-[#9d8bea]" />
+          <Tag className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
           مدیریت دسته‌بندی‌ها
         </h3>
 
@@ -385,7 +385,7 @@ export const SettingsView = memo(function SettingsView({
                   key={c}
                   type="button"
                   onClick={() => setNewCatColor(c)}
-                  className={`w-6 h-6 rounded-full transition-transform ${newCatColor === c ? 'ring-2 ring-offset-2 ring-[#f5f5f4] dark:ring-offset-[#121215] scale-110' : ''}`}
+                  className={`w-6 h-6 rounded-full transition-transform ${newCatColor === c ? 'ring-2 ring-offset-2 ring-black/50 ring-offset-white dark:ring-white/70 dark:ring-offset-[#101012] scale-110' : ''}`}
                   style={{ backgroundColor: c }}
                 />
               ))}
@@ -418,7 +418,7 @@ export const SettingsView = memo(function SettingsView({
               <button
                 type="button"
                 onClick={() => onCategoriesChange(categories.filter((c) => c.id !== cat.id))}
-                className="p-1.5 rounded-[8px] text-[#7b7b84] hover:text-[#ee6a3c] hover:bg-[#ee6a3c]/10 transition-colors"
+                className="p-1.5 rounded-[8px] text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] hover:bg-black/5 dark:hover:bg-white/[0.08] transition-colors"
                 title="حذف دسته‌بندی"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -468,7 +468,7 @@ export const SettingsView = memo(function SettingsView({
               });
               onNotify('فایل پشتیبان JSON دانلود شد');
             }}
-            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#6f9bea]/25 bg-[#6f9bea]/10 text-[#4a7cd6] dark:text-[#6f9bea] hover:bg-[#6f9bea]/20"
+            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42]"
           >
             پشتیبان JSON
           </button>
@@ -490,7 +490,7 @@ export const SettingsView = memo(function SettingsView({
           <button
             type="button"
             onClick={onLoadSampleData}
-            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#d9a441]/25 bg-[#d9a441]/10 text-[#b88725] dark:text-[#d9a441] hover:bg-[#d9a441]/20"
+            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42]"
           >
             بارگذاری داده نمونه
           </button>
@@ -502,7 +502,7 @@ export const SettingsView = memo(function SettingsView({
                 onClearAllData();
                 setConfirmReset(false);
               }}
-              className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#ee6a3c] text-white hover:opacity-90"
+              className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#0a0a0b] text-[#f5f5f4] dark:bg-[#f5f5f4] dark:text-[#0a0a0b] hover:opacity-90"
             >
               تأیید پاک‌سازی کامل حافظه محلی
             </button>
@@ -510,7 +510,7 @@ export const SettingsView = memo(function SettingsView({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#ee6a3c]/25 bg-[#ee6a3c]/10 text-[#e05a2d] dark:text-[#ee6a3c] hover:bg-[#ee6a3c]/20"
+              className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42]"
             >
               پاک کردن داده‌های محلی
             </button>

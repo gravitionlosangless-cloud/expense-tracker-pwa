@@ -1,5 +1,5 @@
 // Pure Node.js PNG icon generator (no external dependencies)
-// Generates obsidian tiles with the ember (#ee6a3c) line mark used across the app.
+// Generates obsidian tiles with the monochrome (#f5f5f4) line mark used across the app.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -59,7 +59,7 @@ function blend(bg, fg, alpha) {
 
 function renderIcon(size, maskable = false) {
   const raw = Buffer.alloc(size * (1 + size * 4));
-  const ember = [238, 106, 60]; // #ee6a3c
+  const mark = [245, 245, 244]; // #f5f5f4
   const darkSharp = [23, 23, 26]; // #17171a
   const darkDeep = [7, 7, 8]; // #070708
   const stroke = 12; // half of the 24px line in 512 space
@@ -122,7 +122,7 @@ function renderIcon(size, maskable = false) {
       const dotAlpha = clamp((13.5 - dotDist) / 1.5);
 
       const markAlpha = Math.max(walletAlpha, pocketAlpha, dotAlpha);
-      if (markAlpha > 0) pixel = blend(pixel, ember, markAlpha);
+      if (markAlpha > 0) pixel = blend(pixel, mark, markAlpha);
 
       const i = rowStart + 1 + x * 4;
       raw[i] = pixel[0];
@@ -151,4 +151,4 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'icon-192.png'), renderIcon(192, false));
 fs.writeFileSync(path.join(outDir, 'icon-512.png'), renderIcon(512, false));
 fs.writeFileSync(path.join(outDir, 'icon-maskable-512.png'), renderIcon(512, true));
-console.log('Generated obsidian/ember PWA PNG icons successfully.');
+console.log('Generated obsidian/monochrome PWA PNG icons successfully.');

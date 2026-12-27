@@ -12,8 +12,8 @@ export const TransactionItem = memo(function TransactionItem({ tx, categories = 
     (tx.type === TRANSACTION_TYPES.INCOME
       ? '#d4d4d8'
       : tx.type === TRANSACTION_TYPES.TRANSFER
-      ? '#6f9bea'
-      : '#ee6a3c');
+      ? '#94a3b8'
+      : '#a1a1aa');
 
   const isIncome = tx.type === TRANSACTION_TYPES.INCOME;
   const isTransfer = tx.type === TRANSACTION_TYPES.TRANSFER;
@@ -21,8 +21,8 @@ export const TransactionItem = memo(function TransactionItem({ tx, categories = 
   const amountColor = isIncome
     ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
     : isTransfer
-    ? 'text-[#4a7cd6] dark:text-[#6f9bea]'
-    : 'text-[#e05a2d] dark:text-[#ee6a3c]';
+    ? 'text-[#52525b] dark:text-[#c9c9cd]'
+    : 'text-[#3f3f46] dark:text-[#d4d4d8]';
 
   const sign = isIncome ? '+' : isTransfer ? '' : '−';
 
@@ -40,7 +40,7 @@ export const TransactionItem = memo(function TransactionItem({ tx, categories = 
             {tx.title || tx.category}
           </span>
           {isTransfer && (
-            <span className="shrink-0 inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#6f9bea]/12 text-[#4a7cd6] dark:text-[#6f9bea] border border-[#6f9bea]/20">
+            <span className="shrink-0 inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#52525b] dark:text-[#c9c9cd] border border-black/[0.08] dark:border-white/[0.09]">
               <ArrowLeftRight className="w-2.5 h-2.5" />
               انتقال
             </span>

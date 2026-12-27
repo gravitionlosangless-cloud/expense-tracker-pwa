@@ -96,10 +96,10 @@ export const QuickButtonsModal = memo(function QuickButtonsModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md max-h-[88vh] overflow-y-auto rounded-t-[24px] sm:rounded-[20px] bg-[#f8f8f6] dark:bg-[#0d0d0f] border-t sm:border border-black/10 dark:border-[#2d2d33] shadow-2xl animate-slide-up"
+        className="w-full sm:max-w-md max-h-[88vh] overflow-y-auto rounded-t-[24px] sm:rounded-[20px] bg-white dark:bg-[#101012] border-t sm:border border-black/10 dark:border-white/[0.09] shadow-2xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-[#f8f8f6]/95 dark:bg-[#0d0d0f]/95 backdrop-blur border-b border-black/[0.07] dark:border-[#1d1d21]">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-[#101012] border-b border-black/[0.07] dark:border-white/[0.07]">
           <h3 className="text-base font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
             مدیریت دکمه‌های ثبت سریع
           </h3>
@@ -161,7 +161,7 @@ export const QuickButtonsModal = memo(function QuickButtonsModal({
                         <button
                           type="button"
                           onClick={() => handleDelete(btn.id)}
-                          className="p-1.5 rounded-[8px] text-[#ee6a3c] hover:bg-[#ee6a3c]/10"
+                          className="p-1.5 rounded-[8px] text-[#686870] dark:text-[#97979f] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] hover:bg-black/5 dark:hover:bg-white/[0.06]"
                           title="حذف"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -299,7 +299,7 @@ export const QuickButtonsModal = memo(function QuickButtonsModal({
                       type="button"
                       onClick={() => setColor(c)}
                       className={`w-7 h-7 rounded-full transition-transform ${
-                        color === c ? 'scale-110 ring-2 ring-offset-2 ring-[#f5f5f4] dark:ring-offset-[#0d0d0f]' : ''
+                        color === c ? 'scale-110 ring-2 ring-offset-2 ring-black/50 ring-offset-white dark:ring-white/70 dark:ring-offset-[#101012]' : ''
                       }`}
                       style={{ backgroundColor: c }}
                     />

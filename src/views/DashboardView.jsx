@@ -54,7 +54,7 @@ export const DashboardView = memo(function DashboardView({
   } = stats;
 
   return (
-    <div className="space-y-6 sm:space-y-5">
+    <div className="space-y-6">
       {/* Two-tone Adex-style Summary Heading */}
       <div className="flex flex-wrap items-end justify-between gap-2 pt-1 animate-rise">
         <div>
@@ -67,7 +67,7 @@ export const DashboardView = memo(function DashboardView({
           </p>
         </div>
         <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-[#7b7b84] px-3 py-1.5 rounded-full border border-black/10 dark:border-[#1d1d21] bg-white/60 dark:bg-[#0d0d0f]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ee6a3c]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#686870] dark:bg-[#97979f]" />
           ثبت دقیق به تومان
         </div>
       </div>
@@ -76,7 +76,7 @@ export const DashboardView = memo(function DashboardView({
       <section className="glass-card rounded-[18px] p-4 animate-rise delay-1">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-xs sm:text-[13px] font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5 text-[#ee6a3c]" />
+            <Zap className="w-3.5 h-3.5 text-[#686870] dark:text-[#97979f]" />
             ثبت سریع <span className="text-[#7b7b84] font-medium">هزینه‌های روزمره</span>
           </h2>
           <button
@@ -95,7 +95,7 @@ export const DashboardView = memo(function DashboardView({
               key={btn.id}
               type="button"
               onClick={() => onQuickAdd(btn)}
-              className="shrink-0 min-w-[126px] flex flex-col items-start gap-2.5 p-3 rounded-[14px] border border-black/[0.08] dark:border-white/[0.075] bg-white/70 dark:bg-white/[0.035] backdrop-blur-md hover:border-black/20 dark:hover:border-[#3a3a42] hover:bg-white/90 dark:hover:bg-white/[0.055] hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
+              className="shrink-0 min-w-[126px] flex flex-col items-start gap-2.5 p-3 rounded-[14px] border border-black/[0.08] dark:border-white/[0.075] bg-white/70 dark:bg-[#151518] hover:border-black/20 dark:hover:border-white/[0.14] hover:bg-white dark:hover:bg-[#1a1a1e] hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
             >
               <div className="w-full flex items-center justify-between gap-2">
                 <IconBadge icon={btn.icon} color={btn.color} size="sm" />
@@ -138,7 +138,7 @@ export const DashboardView = memo(function DashboardView({
       </div>
 
       {/* KPI Cards */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1 sm:pt-0 animate-rise delay-2">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1 animate-rise delay-2">
         {/* Net Balance Hero Card */}
         <div className="col-span-2 lg:col-span-1 hero-obsidian-card rounded-[18px] p-5 text-[#f5f5f4]">
           <div className="relative z-10 flex flex-col justify-between h-full gap-4">
@@ -179,17 +179,17 @@ export const DashboardView = memo(function DashboardView({
           </div>
         </div>
 
-        {/* Expense (Signature Ember Accent) */}
-        <div className="glass-card glass-card-hover ember-glow-card rounded-[18px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+        {/* Expense */}
+        <div className="glass-card glass-card-hover rounded-[18px] p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#686870] dark:text-[#97979f]">کل هزینه</span>
-            <div className="w-8 h-8 rounded-[10px] bg-[#ee6a3c]/[0.14] border border-[#ee6a3c]/25 text-[#e05a2d] dark:text-[#ee6a3c] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center justify-center">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
           <div>
             <div
-              className="text-lg sm:text-xl font-bold tracking-tight text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums"
+              className="text-lg sm:text-xl font-bold tracking-tight text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums"
               dir="ltr"
             >
               {formatMoney(totalExpense)}
@@ -204,7 +204,7 @@ export const DashboardView = memo(function DashboardView({
             <span className="text-xs font-medium text-[#686870] dark:text-[#97979f]">
               بیشترین خرج {periodLabel}
             </span>
-            <div className="w-8 h-8 rounded-[10px] bg-[#d9a441]/[0.14] border border-[#d9a441]/25 text-[#b88725] dark:text-[#d9a441] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center justify-center">
               <Flame className="w-4 h-4" />
             </div>
           </div>
@@ -213,7 +213,7 @@ export const DashboardView = memo(function DashboardView({
               <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] truncate">
                 {topExpense.name}
               </div>
-              <div className="text-base font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums mt-0.5">
+              <div className="text-base font-bold text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums mt-0.5">
                 {formatMoney(topExpense.amount, true)}
               </div>
             </div>
@@ -226,14 +226,14 @@ export const DashboardView = memo(function DashboardView({
       {/* Smart Insights Card */}
       <section className="glass-card rounded-[18px] p-4 sm:p-5 animate-rise delay-3">
         <div className="flex items-center gap-2 mb-3.5">
-          <Sparkles className="w-4 h-4 text-[#9d8bea]" />
+          <Sparkles className="w-4 h-4 text-[#686870] dark:text-[#97979f]" />
           <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
             تحلیل هوشمند <span className="text-[#7b7b84] font-medium text-xs">{periodLabel}</span>
           </h3>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.06] transition-colors hover:border-black/15 dark:hover:border-white/[0.13]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               میانگین خرج روزانه
             </div>
@@ -242,14 +242,14 @@ export const DashboardView = memo(function DashboardView({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.06] transition-colors hover:border-black/15 dark:hover:border-white/[0.13]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
-              <CalendarClock className="w-3 h-3 text-[#ee6a3c]" />
+              <CalendarClock className="w-3 h-3 text-[#686870] dark:text-[#97979f]" />
               پرهزینه‌ترین روز
             </div>
             {highestDay ? (
               <div>
-                <div className="text-sm font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums">
+                <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums">
                   {formatMoney(highestDay.amount)}{' '}
                   <span className="text-[10px] font-medium text-[#7b7b84]">تومان</span>
                 </div>
@@ -262,7 +262,7 @@ export const DashboardView = memo(function DashboardView({
             )}
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.06] transition-colors hover:border-black/15 dark:hover:border-white/[0.13]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               مقایسه با دوره قبل
             </div>
@@ -272,9 +272,9 @@ export const DashboardView = memo(function DashboardView({
               <div
                 className={`inline-flex items-center gap-1 text-sm font-bold tabular-nums ${
                   expenseChangePercent > 0
-                    ? 'text-[#e05a2d] dark:text-[#ee6a3c]'
-                    : expenseChangePercent < 0
                     ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
+                    : expenseChangePercent < 0
+                    ? 'text-[#686870] dark:text-[#97979f]'
                     : 'text-[#686870] dark:text-[#97979f]'
                 }`}
               >
@@ -294,12 +294,12 @@ export const DashboardView = memo(function DashboardView({
             )}
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.06] transition-colors hover:border-black/15 dark:hover:border-white/[0.13]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
-              <ArrowLeftRight className="w-3 h-3 text-[#6f9bea]" />
+              <ArrowLeftRight className="w-3 h-3 text-[#686870] dark:text-[#97979f]" />
               مجموع کارت‌به‌کارت
             </div>
-            <div className="text-sm font-bold text-[#4a7cd6] dark:text-[#6f9bea] tabular-nums">
+            <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums">
               {formatMoney(totalTransfer, true)}
             </div>
           </div>

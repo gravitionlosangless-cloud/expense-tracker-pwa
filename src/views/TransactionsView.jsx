@@ -98,7 +98,7 @@ export const TransactionsView = memo(function TransactionsView({
             </h2>
             <p className="text-xs text-[#686870] dark:text-[#8e8e96] tabular-nums mt-0.5">
               {toFaDigits(filtered.length)} مورد • هزینه:{' '}
-              <span className="text-[#e05a2d] dark:text-[#ee6a3c] font-semibold">
+              <span className="text-[#0a0a0b] dark:text-[#f5f5f4] font-semibold">
                 {formatMoney(totals.expense)}
               </span>{' '}
               • درآمد:{' '}
@@ -194,7 +194,7 @@ export const TransactionsView = memo(function TransactionsView({
               onClick={() => setUsePeriodFilter((v) => !v)}
               className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-[9px] text-xs font-semibold border transition-colors ${
                 usePeriodFilter
-                  ? 'border-[#ee6a3c]/40 bg-[#ee6a3c]/12 text-[#e05a2d] dark:text-[#ee6a3c]'
+                  ? 'border-black/20 dark:border-white/15 bg-black/[0.06] dark:bg-white/[0.09] text-[#0a0a0b] dark:text-[#f5f5f4]'
                   : 'border-black/10 dark:border-[#222227] text-[#686870] dark:text-[#97979f] hover:border-black/25 dark:hover:border-[#3a3a42]'
               }`}
             >
@@ -240,7 +240,7 @@ export const TransactionsView = memo(function TransactionsView({
                     </span>
                   )}
                   {group.dayExpense > 0 && (
-                    <span className="text-[#e05a2d] dark:text-[#ee6a3c]">
+                    <span className="text-[#52525b] dark:text-[#c9c9cd]">
                       −{formatMoney(group.dayExpense)}
                     </span>
                   )}
