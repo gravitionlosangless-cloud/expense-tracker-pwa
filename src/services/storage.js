@@ -1,7 +1,8 @@
 import {
   DEFAULT_ACCOUNTS,
   DEFAULT_CATEGORIES,
-  DEFAULT_QUICK_BUTTONS
+  DEFAULT_QUICK_BUTTONS,
+  normalizeCategories
 } from '../data/defaults';
 
 const KEYS = {
@@ -42,7 +43,8 @@ export const storage = {
 
   getCategories: () => {
     const saved = readJSON(KEYS.CATEGORIES, null);
-    return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_CATEGORIES;
+    if (Array.isArray(saved) && saved.length > 0) return normalizeCategories(saved);
+    return DEFAULT_CATEGORIES.map((cat) => ({ ...cat }));
   },
   setCategories: (list) => writeJSON(KEYS.CATEGORIES, list),
 

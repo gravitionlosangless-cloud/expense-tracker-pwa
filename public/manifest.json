@@ -8,8 +8,8 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "fa",
-  "background_color": "#0b1120",
-  "theme_color": "#10b981",
+  "background_color": "#070708",
+  "theme_color": "#070708",
   "categories": ["finance", "productivity"],
   "icons": [
     {

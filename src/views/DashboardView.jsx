@@ -94,7 +94,7 @@ export function DashboardView({
               key={btn.id}
               type="button"
               onClick={() => onQuickAdd(btn)}
-              className="shrink-0 min-w-[126px] flex flex-col items-start gap-2.5 p-3 rounded-[14px] border border-black/[0.08] dark:border-[#1d1d21] bg-white/75 dark:bg-[#121215] hover:border-black/20 dark:hover:border-[#3a3a42] hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
+              className="shrink-0 min-w-[126px] flex flex-col items-start gap-2.5 p-3 rounded-[14px] border border-black/[0.08] dark:border-white/[0.075] bg-white/70 dark:bg-white/[0.035] backdrop-blur-md hover:border-black/20 dark:hover:border-[#3a3a42] hover:bg-white/90 dark:hover:bg-white/[0.055] hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
             >
               <div className="w-full flex items-center justify-between gap-2">
                 <IconBadge icon={btn.icon} color={btn.color} size="sm" />
@@ -232,7 +232,7 @@ export function DashboardView({
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               میانگین خرج روزانه
             </div>
@@ -241,7 +241,7 @@ export function DashboardView({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
               <CalendarClock className="w-3 h-3 text-[#ee6a3c]" />
               پرهزینه‌ترین روز
@@ -249,7 +249,8 @@ export function DashboardView({
             {highestDay ? (
               <div>
                 <div className="text-sm font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums">
-                  {formatMoney(highestDay.amount, true)}
+                  {formatMoney(highestDay.amount)}{' '}
+                  <span className="text-[10px] font-medium text-[#7b7b84]">تومان</span>
                 </div>
                 <div className="text-[10px] text-[#7b7b84] mt-0.5 tabular-nums">
                   {formatJalaliPretty(highestDay.jalaliDate, false)}
@@ -260,7 +261,7 @@ export function DashboardView({
             )}
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               مقایسه با دوره قبل
             </div>
@@ -292,7 +293,7 @@ export function DashboardView({
             )}
           </div>
 
-          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] transition-colors hover:border-black/15 dark:hover:border-white/[0.14]">
             <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
               <ArrowLeftRight className="w-3 h-3 text-[#6f9bea]" />
               مجموع کارت‌به‌کارت
@@ -310,6 +311,7 @@ export function DashboardView({
           categoryBreakdown={categoryBreakdown}
           trendData={trendData}
           isDark={isDark}
+          highestDay={highestDay}
         />
       </div>
 

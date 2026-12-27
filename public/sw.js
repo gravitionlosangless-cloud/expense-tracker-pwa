@@ -1,11 +1,12 @@
-const CACHE_NAME = 'jibyar-cache-v1';
+const CACHE_NAME = 'jibyar-cache-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (event) => {

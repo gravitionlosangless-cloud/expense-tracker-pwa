@@ -10,14 +10,14 @@ import {
   Plus,
   RefreshCw,
   Settings,
-  Sun,
-  Wallet
+  Sun
 } from 'lucide-react';
 import {
   COLOR_OPTIONS,
   TRANSACTION_TYPES,
   createSampleTransactions,
-  generateId
+  generateId,
+  normalizeCategories
 } from './data/defaults';
 import { sheetsApi } from './services/sheetsApi';
 import { storage } from './services/storage';
@@ -32,6 +32,7 @@ import {
   todayJalaliStr
 } from './utils/jalali';
 import { formatMoney, toFaDigits } from './utils/persianNumbers';
+import { BrandMark } from './components/BrandMark';
 import { QuickButtonsModal } from './components/QuickButtonsModal';
 import { Toast } from './components/Toast';
 import { TransactionModal } from './components/TransactionModal';
@@ -201,7 +202,7 @@ export default function App() {
         }
         if (res.config) {
           if (Array.isArray(res.config.categories) && res.config.categories.length > 0) {
-            setCategories(res.config.categories);
+            setCategories(normalizeCategories(res.config.categories));
           }
           if (Array.isArray(res.config.quickButtons)) {
             setQuickButtons(res.config.quickButtons);
@@ -444,7 +445,9 @@ export default function App() {
       return;
     }
     setTransactions(data.transactions);
-    if (Array.isArray(data.categories) && data.categories.length > 0) setCategories(data.categories);
+    if (Array.isArray(data.categories) && data.categories.length > 0) {
+      setCategories(normalizeCategories(data.categories));
+    }
     if (Array.isArray(data.accounts) && data.accounts.length > 0) setAccounts(data.accounts);
     notify(`${toFaDigits(data.transactions.length)} تراکنش بازیابی شد`);
   };
@@ -698,8 +701,8 @@ export default function App() {
             onClick={() => setActiveTab('dashboard')}
             className="flex items-center gap-2.5 shrink-0 group"
           >
-            <div className="w-8 h-8 rounded-[10px] bg-[#0a0a0b] dark:bg-[#f5f5f4] text-[#f5f5f4] dark:text-[#0a0a0b] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
-              <Wallet className="w-4 h-4" strokeWidth={2.2} />
+            <div className="brand-mark-tile w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <BrandMark className="w-5 h-5" />
             </div>
             <div className="text-right flex items-baseline gap-1.5">
               <span className="text-sm sm:text-[15px] font-extrabold tracking-tight text-[#0a0a0b] dark:text-[#f5f5f4]">
@@ -865,7 +868,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-[#f4f4f2]/90 dark:bg-[#070708]/92 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-[#f4f4f2]/92 dark:bg-[#070708]/95 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]">
         <div className="max-w-lg mx-auto px-3 h-16 grid grid-cols-5 items-center">
           {navItems.slice(0, 2).map((item) => {
             const Icon = item.icon;

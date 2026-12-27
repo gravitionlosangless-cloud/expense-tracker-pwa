@@ -32,7 +32,7 @@ export const ICON_OPTIONS = [
 ];
 
 export const COLOR_OPTIONS = [
-  '#10b981', // emerald
+  '#ee6a3c', // ember
   '#06b6d4', // cyan
   '#3b82f6', // blue
   '#6366f1', // indigo
@@ -42,16 +42,36 @@ export const COLOR_OPTIONS = [
   '#ef4444', // red
   '#f97316', // orange
   '#f59e0b', // amber
-  '#84cc16', // lime
+  '#eab308', // gold
   '#64748b'  // slate
 ];
+
+const LEGACY_GREEN_MAP = {
+  '#10b981': '#ee6a3c',
+  '#059669': '#ee6a3c',
+  '#0f766e': '#ee6a3c',
+  '#047857': '#ee6a3c',
+  '#34d399': '#ee6a3c',
+  '#6ee7b7': '#ee6a3c',
+  '#84cc16': '#eab308'
+};
+
+export function normalizeThemeColor(color) {
+  if (!color) return color;
+  return LEGACY_GREEN_MAP[String(color).toLowerCase()] || color;
+}
+
+export function normalizeCategories(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map((cat) => ({ ...cat, color: normalizeThemeColor(cat.color) }));
+}
 
 export const DEFAULT_CATEGORIES = [
   // Expense categories
   { id: 'cat-food', name: 'خوراک و رستوران', type: 'هزینه', icon: 'Utensils', color: '#f97316' },
   { id: 'cat-coffee', name: 'کافه و قهوه', type: 'هزینه', icon: 'Coffee', color: '#b45309' },
   { id: 'cat-transport', name: 'رفت‌وآمد و اسنپ', type: 'هزینه', icon: 'Car', color: '#06b6d4' },
-  { id: 'cat-grocery', name: 'خرید روزانه', type: 'هزینه', icon: 'ShoppingBag', color: '#10b981' },
+  { id: 'cat-grocery', name: 'خرید روزانه', type: 'هزینه', icon: 'ShoppingBag', color: '#eab308' },
   { id: 'cat-bills', name: 'قبوض و اینترنت', type: 'هزینه', icon: 'Zap', color: '#f59e0b' },
   { id: 'cat-home', name: 'اجاره و مسکن', type: 'هزینه', icon: 'Home', color: '#8b5cf6' },
   { id: 'cat-health', name: 'سلامت و دارو', type: 'هزینه', icon: 'HeartPulse', color: '#f43f5e' },
@@ -62,10 +82,10 @@ export const DEFAULT_CATEGORIES = [
   { id: 'cat-other-exp', name: 'سایر', type: 'هزینه', icon: 'Tag', color: '#64748b' },
 
   // Income categories
-  { id: 'cat-salary', name: 'حقوق', type: 'درآمد', icon: 'Wallet', color: '#10b981' },
+  { id: 'cat-salary', name: 'حقوق', type: 'درآمد', icon: 'Wallet', color: '#ee6a3c' },
   { id: 'cat-freelance', name: 'پروژه و فریلنس', type: 'درآمد', icon: 'Briefcase', color: '#06b6d4' },
   { id: 'cat-invest', name: 'سرمایه‌گذاری و سود', type: 'درآمد', icon: 'TrendingUp', color: '#8b5cf6' },
-  { id: 'cat-other-inc', name: 'سایر درآمدها', type: 'درآمد', icon: 'Coins', color: '#84cc16' },
+  { id: 'cat-other-inc', name: 'سایر درآمدها', type: 'درآمد', icon: 'Coins', color: '#eab308' },
 
   // Transfer category
   { id: 'cat-transfer', name: 'کارت‌به‌کارت', type: 'کارت‌به‌کارت', icon: 'ArrowLeftRight', color: '#3b82f6' }

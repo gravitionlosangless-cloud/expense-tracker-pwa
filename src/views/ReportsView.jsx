@@ -147,7 +147,13 @@ export function ReportsView({
         <div className="w-full h-60" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weekdayData} margin={{ top: 6, right: 8, left: 10, bottom: 2 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+              <defs>
+                <linearGradient id="weekdayBarGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ff8a52" />
+                  <stop offset="100%" stopColor="#cf4a20" />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke={gridColor} vertical={false} />
               <XAxis
                 dataKey="name"
                 tick={{ fill: tickColor, fontSize: 11, fontFamily: 'Vazirmatn' }}
@@ -155,7 +161,7 @@ export function ReportsView({
                 tickLine={false}
               />
               <YAxis
-                width={82}
+                width={100}
                 tickFormatter={(v) => formatMoney(v)}
                 tick={{ fill: tickColor, fontSize: 10, fontFamily: 'Vazirmatn' }}
                 axisLine={false}
@@ -164,9 +170,9 @@ export function ReportsView({
               <Tooltip content={<WeekdayTooltip />} cursor={{ fill: cursorFill }} />
               <Bar
                 dataKey="amount"
-                fill="#ee6a3c"
-                radius={[6, 6, 0, 0]}
-                maxBarSize={32}
+                fill="url(#weekdayBarGrad)"
+                radius={[4, 4, 0, 0]}
+                maxBarSize={26}
                 isAnimationActive
                 animationDuration={650}
               />
@@ -277,7 +283,7 @@ export function ReportsView({
             {accountSummary.map((acc) => (
               <div
                 key={acc.name}
-                className="p-4 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] hover:border-black/15 dark:hover:border-[#2d2d33] transition-colors space-y-2.5"
+                className="p-4 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.03] backdrop-blur-sm border border-black/[0.07] dark:border-white/[0.07] hover:border-black/15 dark:hover:border-white/[0.14] transition-colors space-y-2.5"
               >
                 <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">{acc.name}</div>
                 <div className="flex justify-between text-xs border-t border-black/[0.06] dark:border-white/[0.06] pt-2">
