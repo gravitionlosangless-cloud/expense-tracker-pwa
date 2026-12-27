@@ -14,12 +14,7 @@ import {
   Zap
 } from 'lucide-react';
 import { formatJalaliPretty } from '../utils/jalali';
-import {
-  formatCompactToman,
-  formatMoney,
-  formatPercent,
-  toFaDigits
-} from '../utils/persianNumbers';
+import { formatMoney, formatPercent, toFaDigits } from '../utils/persianNumbers';
 import { ChartsSection } from '../components/ChartsSection';
 import { IconBadge } from '../components/IconBadge';
 import { PeriodSelector } from '../components/PeriodSelector';
@@ -39,6 +34,7 @@ export function DashboardView({
   recentTransactions,
   quickButtons,
   categories,
+  isDark,
   onQuickAdd,
   onManageQuickButtons,
   onEditTx,
@@ -57,18 +53,35 @@ export function DashboardView({
   } = stats;
 
   return (
-    <div className="space-y-5 animate-fade-in">
+    <div className="space-y-5">
+      {/* Two-tone Adex-style Summary Heading */}
+      <div className="flex flex-wrap items-end justify-between gap-2 pt-1 animate-rise">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
+            <span className="text-[#7b7b84]">نمای کلی مالی.</span>{' '}
+            <span className="text-[#0a0a0b] dark:text-[#f5f5f4]">بازه {periodLabel}</span>
+          </h1>
+          <p className="text-xs text-[#686870] dark:text-[#8e8e96] mt-1 tabular-nums">
+            {toFaDigits(stats.count)} تراکنش ثبت‌شده با همگام‌سازی لحظه‌ای
+          </p>
+        </div>
+        <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-[#7b7b84] px-3 py-1.5 rounded-full border border-black/10 dark:border-[#1d1d21] bg-white/60 dark:bg-[#0d0d0f]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ee6a3c]" />
+          ثبت دقیق به تومان
+        </div>
+      </div>
+
       {/* Quick Add Strip */}
-      <section className="glass-card rounded-3xl p-4">
+      <section className="glass-card rounded-[18px] p-4 animate-rise delay-1">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-amber-500" />
-            ثبت سریع روزانه
+          <h2 className="text-xs sm:text-[13px] font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
+            <Zap className="w-3.5 h-3.5 text-[#ee6a3c]" />
+            ثبت سریع <span className="text-[#7b7b84] font-medium">هزینه‌های روزمره</span>
           </h2>
           <button
             type="button"
             onClick={onManageQuickButtons}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 px-2.5 py-1 rounded-xl transition-colors"
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#686870] dark:text-[#97979f] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] hover:bg-black/5 dark:hover:bg-white/[0.06] px-2.5 py-1 rounded-[9px] border border-transparent hover:border-black/10 dark:hover:border-[#2d2d33] transition-all"
           >
             <Settings2 className="w-3.5 h-3.5" />
             شخصی‌سازی
@@ -81,20 +94,20 @@ export function DashboardView({
               key={btn.id}
               type="button"
               onClick={() => onQuickAdd(btn)}
-              className="shrink-0 min-w-[116px] flex flex-col items-start gap-2 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 bg-white/80 dark:bg-slate-800/70 hover:border-emerald-400 dark:hover:border-emerald-500/60 hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
+              className="shrink-0 min-w-[126px] flex flex-col items-start gap-2.5 p-3 rounded-[14px] border border-black/[0.08] dark:border-[#1d1d21] bg-white/75 dark:bg-[#121215] hover:border-black/20 dark:hover:border-[#3a3a42] hover:-translate-y-0.5 active:scale-[0.97] transition-all text-right group"
             >
               <div className="w-full flex items-center justify-between gap-2">
                 <IconBadge icon={btn.icon} color={btn.color} size="sm" />
-                <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-700/80 text-slate-500 dark:text-slate-300 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center transition-colors">
+                <span className="w-6 h-6 rounded-[8px] bg-black/[0.05] dark:bg-white/[0.06] text-[#686870] dark:text-[#97979f] group-hover:bg-[#0a0a0b] group-hover:text-[#f5f5f4] dark:group-hover:bg-[#f5f5f4] dark:group-hover:text-[#0a0a0b] flex items-center justify-center transition-colors">
                   <Plus className="w-3.5 h-3.5" />
                 </span>
               </div>
               <div className="w-full">
-                <div className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                <div className="text-xs font-bold text-[#0a0a0b] dark:text-[#f5f5f4] truncate">
                   {btn.title}
                 </div>
-                <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
-                  {formatMoney(btn.amount)} <span className="text-[10px]">ت</span>
+                <div className="text-[11px] font-semibold text-[#686870] dark:text-[#97979f] tabular-nums mt-0.5">
+                  {formatMoney(btn.amount, true)}
                 </div>
               </div>
             </button>
@@ -103,153 +116,164 @@ export function DashboardView({
           <button
             type="button"
             onClick={onManageQuickButtons}
-            className="shrink-0 min-w-[92px] flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            className="shrink-0 min-w-[96px] flex flex-col items-center justify-center gap-1.5 p-3 rounded-[14px] border border-dashed border-black/15 dark:border-[#2d2d33] text-[#686870] dark:text-[#7b7b84] hover:border-black/35 dark:hover:border-[#52525b] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] transition-colors"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4" />
             <span className="text-[11px] font-semibold">دکمه جدید</span>
           </button>
         </div>
       </section>
 
       {/* Period Filter */}
-      <PeriodSelector
-        period={period}
-        onPeriodChange={onPeriodChange}
-        customStart={customStart}
-        customEnd={customEnd}
-        onCustomStartChange={onCustomStartChange}
-        onCustomEndChange={onCustomEndChange}
-      />
+      <div className="animate-rise delay-1">
+        <PeriodSelector
+          period={period}
+          onPeriodChange={onPeriodChange}
+          customStart={customStart}
+          customEnd={customEnd}
+          onCustomStartChange={onCustomStartChange}
+          onCustomEndChange={onCustomEndChange}
+        />
+      </div>
 
       {/* KPI Cards */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 animate-rise delay-2">
         {/* Net Balance Hero Card */}
-        <div className="col-span-2 lg:col-span-1 relative overflow-hidden rounded-3xl p-5 text-white bg-gradient-to-bl from-emerald-600 via-teal-600 to-cyan-700 shadow-xl shadow-emerald-900/20">
-          <div className="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 blur-xl" />
-          <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emerald-300/15 blur-xl" />
-          <div className="relative z-10 flex flex-col justify-between h-full gap-3">
+        <div className="col-span-2 lg:col-span-1 hero-obsidian-card rounded-[18px] p-5 text-[#f5f5f4]">
+          <div className="relative z-10 flex flex-col justify-between h-full gap-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-emerald-50/90">تراز {periodLabel}</span>
-              <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+              <span className="text-xs font-medium text-[#97979f]">تراز {periodLabel}</span>
+              <div className="w-8 h-8 rounded-[10px] bg-white/[0.08] border border-white/[0.1] flex items-center justify-center text-[#f5f5f4]">
                 <Wallet className="w-4 h-4" />
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-xl xl:text-2xl font-extrabold tabular-nums" dir="ltr">
+              <div
+                className="text-2xl sm:text-xl xl:text-[26px] font-bold tracking-tight tabular-nums text-[#f5f5f4]"
+                dir="ltr"
+              >
                 {formatMoney(balance)}
               </div>
-              <div className="text-[11px] text-emerald-50/85 mt-0.5">تومان (درآمد − هزینه)</div>
+              <div className="text-[11px] text-[#8e8e96] mt-1">تومان (درآمد − هزینه)</div>
             </div>
           </div>
         </div>
 
         {/* Income */}
-        <div className="glass-card rounded-3xl p-4 flex flex-col justify-between gap-2.5">
+        <div className="glass-card glass-card-hover rounded-[18px] p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">کل درآمد</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <span className="text-xs font-medium text-[#686870] dark:text-[#97979f]">کل درآمد</span>
+            <div className="w-8 h-8 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center justify-center">
               <ArrowDownLeft className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums" dir="ltr">
+            <div
+              className="text-lg sm:text-xl font-bold tracking-tight text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums"
+              dir="ltr"
+            >
               {formatMoney(totalIncome)}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">تومان</div>
+            <div className="text-[11px] text-[#7b7b84] mt-1">تومان</div>
           </div>
         </div>
 
-        {/* Expense */}
-        <div className="glass-card rounded-3xl p-4 flex flex-col justify-between gap-2.5">
+        {/* Expense (Signature Ember Accent) */}
+        <div className="glass-card glass-card-hover ember-glow-card rounded-[18px] p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">کل هزینه</span>
-            <div className="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <span className="text-xs font-medium text-[#686870] dark:text-[#97979f]">کل هزینه</span>
+            <div className="w-8 h-8 rounded-[10px] bg-[#ee6a3c]/[0.14] border border-[#ee6a3c]/25 text-[#e05a2d] dark:text-[#ee6a3c] flex items-center justify-center">
               <ArrowUpRight className="w-4 h-4" />
             </div>
           </div>
           <div>
-            <div className="text-lg sm:text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums" dir="ltr">
+            <div
+              className="text-lg sm:text-xl font-bold tracking-tight text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums"
+              dir="ltr"
+            >
               {formatMoney(totalExpense)}
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">تومان</div>
+            <div className="text-[11px] text-[#7b7b84] mt-1">تومان</div>
           </div>
         </div>
 
         {/* Top Expense */}
-        <div className="col-span-2 lg:col-span-1 glass-card rounded-3xl p-4 flex flex-col justify-between gap-2.5">
+        <div className="col-span-2 lg:col-span-1 glass-card glass-card-hover rounded-[18px] p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">بیشترین خرج {periodLabel}</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <span className="text-xs font-medium text-[#686870] dark:text-[#97979f]">
+              بیشترین خرج {periodLabel}
+            </span>
+            <div className="w-8 h-8 rounded-[10px] bg-[#d9a441]/[0.14] border border-[#d9a441]/25 text-[#b88725] dark:text-[#d9a441] flex items-center justify-center">
               <Flame className="w-4 h-4" />
             </div>
           </div>
           {topExpense ? (
             <div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+              <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] truncate">
                 {topExpense.name}
               </div>
-              <div className="text-base font-extrabold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">
+              <div className="text-base font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums mt-0.5">
                 {formatMoney(topExpense.amount, true)}
               </div>
             </div>
           ) : (
-            <div className="text-xs text-slate-400">هنوز هزینه‌ای ثبت نشده</div>
+            <div className="text-xs text-[#7b7b84]">هنوز هزینه‌ای ثبت نشده</div>
           )}
         </div>
       </section>
 
       {/* Smart Insights Card */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5">
-        <div className="flex items-center gap-2 mb-3">
-          <Sparkles className="w-4 h-4 text-violet-500" />
-          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-            تحلیل هوشمند {periodLabel}
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 animate-rise delay-3">
+        <div className="flex items-center gap-2 mb-3.5">
+          <Sparkles className="w-4 h-4 text-[#9d8bea]" />
+          <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
+            تحلیل هوشمند <span className="text-[#7b7b84] font-medium text-xs">{periodLabel}</span>
           </h3>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+            <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               میانگین خرج روزانه
             </div>
-            <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">
+            <div className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] tabular-nums">
               {formatMoney(avgDailyExpense, true)}
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
-              <CalendarClock className="w-3 h-3" />
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+            <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
+              <CalendarClock className="w-3 h-3 text-[#ee6a3c]" />
               پرهزینه‌ترین روز
             </div>
             {highestDay ? (
               <div>
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">
-                  {formatCompactToman(highestDay.amount)} تومان
+                <div className="text-sm font-bold text-[#e05a2d] dark:text-[#ee6a3c] tabular-nums">
+                  {formatMoney(highestDay.amount, true)}
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 tabular-nums">
+                <div className="text-[10px] text-[#7b7b84] mt-0.5 tabular-nums">
                   {formatJalaliPretty(highestDay.jalaliDate, false)}
                 </div>
               </div>
             ) : (
-              <div className="text-xs text-slate-400">—</div>
+              <div className="text-xs text-[#7b7b84]">—</div>
             )}
           </div>
 
-          <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+            <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5">
               مقایسه با دوره قبل
             </div>
             {expenseChangePercent === null ? (
-              <div className="text-xs text-slate-400">داده دوره قبل کافی نیست</div>
+              <div className="text-xs text-[#7b7b84]">داده دوره قبل کافی نیست</div>
             ) : (
               <div
-                className={`inline-flex items-center gap-1 text-sm font-extrabold tabular-nums ${
+                className={`inline-flex items-center gap-1 text-sm font-bold tabular-nums ${
                   expenseChangePercent > 0
-                    ? 'text-rose-600 dark:text-rose-400'
+                    ? 'text-[#e05a2d] dark:text-[#ee6a3c]'
                     : expenseChangePercent < 0
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
+                    : 'text-[#686870] dark:text-[#97979f]'
                 }`}
               >
                 {expenseChangePercent > 0 ? (
@@ -268,12 +292,12 @@ export function DashboardView({
             )}
           </div>
 
-          <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/50">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
-              <ArrowLeftRight className="w-3 h-3 text-blue-500" />
+          <div className="p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21] transition-colors hover:border-black/15 dark:hover:border-[#2d2d33]">
+            <div className="text-[11px] text-[#686870] dark:text-[#8e8e96] mb-1.5 flex items-center gap-1">
+              <ArrowLeftRight className="w-3 h-3 text-[#6f9bea]" />
               مجموع کارت‌به‌کارت
             </div>
-            <div className="text-sm font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">
+            <div className="text-sm font-bold text-[#4a7cd6] dark:text-[#6f9bea] tabular-nums">
               {formatMoney(totalTransfer, true)}
             </div>
           </div>
@@ -281,18 +305,24 @@ export function DashboardView({
       </section>
 
       {/* Interactive Charts */}
-      <ChartsSection categoryBreakdown={categoryBreakdown} trendData={trendData} />
+      <div className="animate-rise delay-4">
+        <ChartsSection
+          categoryBreakdown={categoryBreakdown}
+          trendData={trendData}
+          isDark={isDark}
+        />
+      </div>
 
       {/* Recent Transactions */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5">
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 animate-rise delay-5">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
+          <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
             آخرین تراکنش‌ها
           </h3>
           <button
             type="button"
             onClick={onOpenAllTransactions}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#686870] dark:text-[#97979f] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] transition-colors tabular-nums"
           >
             مشاهده همه ({toFaDigits(stats.count)})
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -301,20 +331,20 @@ export function DashboardView({
 
         {recentTransactions.length === 0 ? (
           <div className="text-center py-8 space-y-3">
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-[#7b7b84]">
               هنوز در این بازه تراکنشی ثبت نشده است.
             </p>
             <button
               type="button"
               onClick={onOpenNewTx}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-600/25 hover:bg-emerald-500 transition-colors"
+              className="btn-primary-adex inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[11px] text-xs font-bold"
             >
               <Plus className="w-4 h-4" />
               ثبت اولین تراکنش
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.065]">
             {recentTransactions.map((tx) => (
               <TransactionItem
                 key={tx.id}

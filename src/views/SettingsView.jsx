@@ -135,26 +135,29 @@ export function SettingsView({
     : 'هنوز همگام‌سازی نشده';
 
   return (
-    <div className="space-y-5 animate-fade-in">
-      <div>
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">تنظیمات و اتصال</h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+    <div className="space-y-5">
+      <div className="animate-rise">
+        <h2 className="text-xl font-bold tracking-tight">
+          <span className="text-[#7b7b84]">تنظیمات و</span>{' '}
+          <span className="text-[#0a0a0b] dark:text-[#f5f5f4]">اتصال‌ها</span>
+        </h2>
+        <p className="text-xs text-[#686870] dark:text-[#8e8e96] mt-1">
           مدیریت اتصال گوگل شیت، دسته‌بندی‌ها، کارت‌ها و پشتیبان‌گیری
         </p>
       </div>
 
       {/* Google Sheets Connection */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-4 animate-rise delay-1">
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-[12px] bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.07] dark:border-white/[0.09] text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center justify-center shrink-0">
               <Cloud className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">
                 اتصال به Google Sheets
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[#7b7b84] mt-0.5">
                 {scriptUrl ? `متصل • آخرین همگام‌سازی: ${lastSyncLabel}` : 'فعلاً فقط روی حافظه گوشی/مرورگر ذخیره می‌شود'}
               </p>
             </div>
@@ -164,7 +167,7 @@ export function SettingsView({
               href={sheetMeta.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-500/20"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#0a0a0b] dark:text-[#f5f5f4] text-xs font-semibold hover:border-black/25 dark:hover:border-[#3a3a42] transition-colors"
             >
               باز کردن شیت
               <ExternalLink className="w-3.5 h-3.5" />
@@ -173,7 +176,7 @@ export function SettingsView({
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400">
+          <label className="block text-xs font-medium text-[#686870] dark:text-[#97979f]">
             لینک Web App مربوط به Google Apps Script
           </label>
           <input
@@ -182,7 +185,7 @@ export function SettingsView({
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
             placeholder="https://script.google.com/macros/s/....../exec"
-            className="w-full px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/80 text-slate-900 dark:text-white text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            className="w-full px-3.5 py-2.5 rounded-[12px] text-xs sm:text-sm border border-black/10 dark:border-[#222227] bg-white/90 dark:bg-[#121215] text-[#0a0a0b] dark:text-[#f5f5f4] text-left focus:outline-none focus:border-black/35 dark:focus:border-[#52525b]"
           />
         </div>
 
@@ -191,7 +194,7 @@ export function SettingsView({
             type="button"
             onClick={handleTestAndSave}
             disabled={testing}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-60 transition-colors"
+            className="btn-primary-adex inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-xs font-bold disabled:opacity-60"
           >
             <CheckCircle2 className="w-4 h-4" />
             {testing ? 'در حال بررسی...' : 'بررسی و ذخیره اتصال'}
@@ -203,7 +206,7 @@ export function SettingsView({
                 type="button"
                 onClick={onPullFromSheet}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] text-xs font-semibold hover:border-black/25 dark:hover:border-[#3a3a42] disabled:opacity-50"
               >
                 <CloudDownload className="w-4 h-4" />
                 دریافت از شیت
@@ -212,7 +215,7 @@ export function SettingsView({
                 type="button"
                 onClick={onPushAllToSheet}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600/15 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-600/25 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-[#6f9bea]/30 bg-[#6f9bea]/10 text-[#4a7cd6] dark:text-[#6f9bea] text-xs font-semibold hover:bg-[#6f9bea]/20 disabled:opacity-50"
               >
                 <CloudUpload className="w-4 h-4" />
                 ارسال کامل به شیت
@@ -221,7 +224,7 @@ export function SettingsView({
                 type="button"
                 onClick={onRebuildReport}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold hover:bg-amber-500/25 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-[10px] border border-[#d9a441]/30 bg-[#d9a441]/10 text-[#b88725] dark:text-[#d9a441] text-xs font-semibold hover:bg-[#d9a441]/20 disabled:opacity-50"
               >
                 <RefreshCw className="w-4 h-4" />
                 بازسازی گزارش شیت
@@ -231,69 +234,69 @@ export function SettingsView({
         </div>
 
         {pendingCount > 0 && (
-          <div className="text-xs text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-2 rounded-xl">
+          <div className="text-xs text-[#e05a2d] dark:text-[#ee6a3c] bg-[#ee6a3c]/10 border border-[#ee6a3c]/25 px-3 py-2 rounded-[10px]">
             {toFaDigits(pendingCount)} تغییر آفلاین در صف همگام‌سازی است و با اتصال اینترنت خودکار ارسال می‌شود.
           </div>
         )}
       </section>
 
       {/* Appearance & Quick Buttons & PWA */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <section className="glass-card rounded-3xl p-4 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">ظاهر و میانبرها</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-rise delay-2">
+        <section className="glass-card rounded-[18px] p-4 space-y-3">
+          <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4]">ظاهر و میانبرها</h3>
           <button
             type="button"
             onClick={onToggleTheme}
-            className="w-full flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60"
+            className="w-full flex items-center justify-between p-3 rounded-[12px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.08] dark:border-[#1d1d21] hover:border-black/20 dark:hover:border-[#3a3a42] transition-colors"
           >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100">
-              {theme === 'dark' ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
+            <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0a0a0b] dark:text-[#f5f5f4]">
+              {theme === 'dark' ? <Moon className="w-4 h-4 text-[#9d8bea]" /> : <Sun className="w-4 h-4 text-[#d9a441]" />}
               {theme === 'dark' ? 'حالت تاریک فعال است' : 'حالت روشن فعال است'}
             </span>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">تغییر</span>
+            <span className="text-xs font-bold text-[#7b7b84]">تغییر</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenQuickButtons}
-            className="w-full flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60"
+            className="w-full flex items-center justify-between p-3 rounded-[12px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.08] dark:border-[#1d1d21] hover:border-black/20 dark:hover:border-[#3a3a42] transition-colors"
           >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100">
-              <Zap className="w-4 h-4 text-amber-500" />
+            <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0a0a0b] dark:text-[#f5f5f4]">
+              <Zap className="w-4 h-4 text-[#ee6a3c]" />
               مدیریت دکمه‌های ثبت سریع
             </span>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">ویرایش</span>
+            <span className="text-xs font-bold text-[#7b7b84]">ویرایش</span>
           </button>
         </section>
 
-        <section className="glass-card rounded-3xl p-4 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-emerald-500" />
+        <section className="glass-card rounded-[18px] p-4 space-y-3">
+          <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
+            <Smartphone className="w-4 h-4 text-[#97979f]" />
             نصب روی گوشی (PWA)
           </h3>
           {deferredInstallPrompt ? (
             <button
               type="button"
               onClick={onTriggerInstall}
-              className="w-full py-3 rounded-2xl bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-600/20 hover:bg-emerald-500"
+              className="btn-primary-adex w-full py-3 rounded-[12px] text-sm font-bold"
             >
               نصب اپلیکیشن جیب‌یار
             </button>
           ) : (
-            <p className="text-xs leading-6 text-slate-600 dark:text-slate-400">
+            <p className="text-xs leading-6 text-[#686870] dark:text-[#8e8e96]">
               در اندروید (کروم): منوی سه‌نقطه بالا را بزنید و گزینه{' '}
-              <strong className="text-slate-800 dark:text-slate-200">Add to Home screen / Install app</strong>{' '}
+              <strong className="text-[#0a0a0b] dark:text-[#f5f5f4]">Add to Home screen / Install app</strong>{' '}
               را انتخاب کنید. در آیفون (سافاری): دکمه Share و سپس{' '}
-              <strong className="text-slate-800 dark:text-slate-200">Add to Home Screen</strong> را بزنید.
+              <strong className="text-[#0a0a0b] dark:text-[#f5f5f4]">Add to Home Screen</strong> را بزنید.
             </p>
           )}
         </section>
       </div>
 
       {/* Accounts / Cards Management */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <CreditCard className="w-4 h-4 text-blue-500" />
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-3.5 animate-rise delay-3">
+        <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
+          <CreditCard className="w-4 h-4 text-[#6f9bea]" />
           مدیریت حساب‌ها و کارت‌های بانکی
         </h3>
 
@@ -302,11 +305,11 @@ export function SettingsView({
             value={newAccount}
             onChange={(e) => setNewAccount(e.target.value)}
             placeholder="مثلاً: کارت پاسارگاد"
-            className="flex-1 px-3.5 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+            className="flex-1 px-3.5 py-2 rounded-[10px] text-sm border border-black/10 dark:border-[#222227] bg-white dark:bg-[#121215] text-[#0a0a0b] dark:text-[#f5f5f4] focus:outline-none focus:border-black/35 dark:focus:border-[#52525b]"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 flex items-center gap-1"
+            className="btn-primary-adex px-4 py-2 rounded-[10px] text-xs font-bold flex items-center gap-1"
           >
             <Plus className="w-4 h-4" />
             افزودن
@@ -317,14 +320,14 @@ export function SettingsView({
           {accounts.map((acc) => (
             <div
               key={acc}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-black/[0.04] dark:bg-[#121215] border border-black/[0.08] dark:border-[#1d1d21] text-xs font-semibold text-[#0a0a0b] dark:text-[#f5f5f4]"
             >
               <span>{acc}</span>
               {accounts.length > 1 && (
                 <button
                   type="button"
                   onClick={() => onAccountsChange(accounts.filter((a) => a !== acc))}
-                  className="text-slate-400 hover:text-rose-500"
+                  className="text-[#7b7b84] hover:text-[#ee6a3c]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -335,24 +338,24 @@ export function SettingsView({
       </section>
 
       {/* Categories Management */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Tag className="w-4 h-4 text-violet-500" />
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-4 animate-rise delay-3">
+        <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
+          <Tag className="w-4 h-4 text-[#9d8bea]" />
           مدیریت دسته‌بندی‌ها
         </h3>
 
-        <form onSubmit={handleAddCategory} className="space-y-3 p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60">
+        <form onSubmit={handleAddCategory} className="space-y-3 p-3.5 rounded-[14px] bg-black/[0.03] dark:bg-[#121215] border border-black/[0.07] dark:border-[#1d1d21]">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
               placeholder="نام دسته‌بندی جدید..."
-              className="sm:col-span-2 px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+              className="sm:col-span-2 px-3 py-2 rounded-[10px] text-xs sm:text-sm border border-black/10 dark:border-[#222227] bg-white dark:bg-[#0d0d0f] text-[#0a0a0b] dark:text-[#f5f5f4]"
             />
             <select
               value={newCatType}
               onChange={(e) => setNewCatType(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+              className="px-3 py-2 rounded-[10px] text-xs sm:text-sm border border-black/10 dark:border-[#222227] bg-white dark:bg-[#0d0d0f] text-[#0a0a0b] dark:text-[#f5f5f4]"
             >
               <option value="هزینه">هزینه</option>
               <option value="درآمد">درآمد</option>
@@ -365,10 +368,10 @@ export function SettingsView({
                 key={ic}
                 type="button"
                 onClick={() => setNewCatIcon(ic)}
-                className={`p-1.5 rounded-lg border ${
+                className={`p-1.5 rounded-[8px] border transition-colors ${
                   newCatIcon === ic
-                    ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-400'
+                    ? 'border-[#0a0a0b] dark:border-[#f5f5f4] bg-black/[0.07] dark:bg-white/[0.1] text-[#0a0a0b] dark:text-[#f5f5f4]'
+                    : 'border-black/10 dark:border-[#222227] text-[#7b7b84]'
                 }`}
               >
                 <DynamicIcon name={ic} className="w-3.5 h-3.5" />
@@ -382,14 +385,14 @@ export function SettingsView({
                   key={c}
                   type="button"
                   onClick={() => setNewCatColor(c)}
-                  className={`w-6 h-6 rounded-full ${newCatColor === c ? 'ring-2 ring-offset-2 ring-slate-400 dark:ring-offset-slate-800' : ''}`}
+                  className={`w-6 h-6 rounded-full transition-transform ${newCatColor === c ? 'ring-2 ring-offset-2 ring-[#f5f5f4] dark:ring-offset-[#121215] scale-110' : ''}`}
                   style={{ backgroundColor: c }}
                 />
               ))}
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 flex items-center gap-1"
+              className="btn-primary-adex px-4 py-2 rounded-[10px] text-xs font-bold flex items-center gap-1"
             >
               <Plus className="w-3.5 h-3.5" />
               افزودن دسته
@@ -401,21 +404,21 @@ export function SettingsView({
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 bg-white/60 dark:bg-slate-800/40"
+              className="flex items-center justify-between gap-2 p-2.5 rounded-[12px] border border-black/[0.07] dark:border-[#1d1d21] bg-white/60 dark:bg-[#121215] hover:border-black/20 dark:hover:border-[#3a3a42] transition-colors"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <IconBadge icon={cat.icon} color={cat.color} size="sm" />
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                  <div className="text-xs font-bold text-[#0a0a0b] dark:text-[#f5f5f4] truncate">
                     {cat.name}
                   </div>
-                  <div className="text-[10px] text-slate-400">{cat.type}</div>
+                  <div className="text-[10px] text-[#7b7b84]">{cat.type}</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onCategoriesChange(categories.filter((c) => c.id !== cat.id))}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                className="p-1.5 rounded-[8px] text-[#7b7b84] hover:text-[#ee6a3c] hover:bg-[#ee6a3c]/10 transition-colors"
                 title="حذف دسته‌بندی"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -426,9 +429,9 @@ export function SettingsView({
       </section>
 
       {/* Backup & Data */}
-      <section className="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Database className="w-4 h-4 text-slate-500" />
+      <section className="glass-card rounded-[18px] p-4 sm:p-5 space-y-3 animate-rise delay-4">
+        <h3 className="text-sm font-bold text-[#0a0a0b] dark:text-[#f5f5f4] flex items-center gap-2">
+          <Database className="w-4 h-4 text-[#7b7b84]" />
           پشتیبان‌گیری و مدیریت داده‌ها
         </h3>
 
@@ -439,7 +442,7 @@ export function SettingsView({
               exportToCSV(transactions);
               onNotify('فایل CSV دانلود شد');
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42]"
           >
             خروجی CSV
           </button>
@@ -449,7 +452,7 @@ export function SettingsView({
               exportToExcel(transactions);
               onNotify('فایل Excel دانلود شد');
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/25"
+            className="btn-primary-adex px-3.5 py-2 rounded-[10px] text-xs font-bold"
           >
             خروجی Excel (.xlsx)
           </button>
@@ -465,14 +468,14 @@ export function SettingsView({
               });
               onNotify('فایل پشتیبان JSON دانلود شد');
             }}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600/15 text-blue-700 dark:text-blue-300 hover:bg-blue-600/25"
+            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#6f9bea]/25 bg-[#6f9bea]/10 text-[#4a7cd6] dark:text-[#6f9bea] hover:bg-[#6f9bea]/20"
           >
             پشتیبان JSON
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-black/10 dark:border-[#2d2d33] bg-black/[0.03] dark:bg-[#121215] text-[#3f3f46] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42]"
           >
             <Upload className="w-3.5 h-3.5" />
             بازیابی از JSON
@@ -487,7 +490,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={onLoadSampleData}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25"
+            className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#d9a441]/25 bg-[#d9a441]/10 text-[#b88725] dark:text-[#d9a441] hover:bg-[#d9a441]/20"
           >
             بارگذاری داده نمونه
           </button>
@@ -499,7 +502,7 @@ export function SettingsView({
                 onClearAllData();
                 setConfirmReset(false);
               }}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white hover:bg-rose-700"
+              className="px-3.5 py-2 rounded-[10px] text-xs font-bold bg-[#ee6a3c] text-white hover:opacity-90"
             >
               تأیید پاک‌سازی کامل حافظه محلی
             </button>
@@ -507,7 +510,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/40"
+              className="px-3.5 py-2 rounded-[10px] text-xs font-semibold border border-[#ee6a3c]/25 bg-[#ee6a3c]/10 text-[#e05a2d] dark:text-[#ee6a3c] hover:bg-[#ee6a3c]/20"
             >
               پاک کردن داده‌های محلی
             </button>

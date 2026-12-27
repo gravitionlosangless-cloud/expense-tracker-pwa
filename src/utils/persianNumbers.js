@@ -34,22 +34,6 @@ export function formatMoneyInput(raw) {
   return toFaDigits(num.toLocaleString('en-US'));
 }
 
-export function formatCompactToman(amount) {
-  const num = Number(amount) || 0;
-  const abs = Math.abs(num);
-  const sign = num < 0 ? '−' : '';
-  if (abs >= 1_000_000_000) {
-    return `${sign}${toFaDigits((abs / 1_000_000_000).toFixed(1).replace(/\.0$/, ''))} م‌م`;
-  }
-  if (abs >= 1_000_000) {
-    return `${sign}${toFaDigits((abs / 1_000_000).toFixed(1).replace(/\.0$/, ''))} م`;
-  }
-  if (abs >= 1_000) {
-    return `${sign}${toFaDigits(Math.round(abs / 1_000))} ه`;
-  }
-  return `${sign}${toFaDigits(abs)}`;
-}
-
 // Persian number to words (تبدیل عدد به حروف فارسی)
 const ONES = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
 const TEENS = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];

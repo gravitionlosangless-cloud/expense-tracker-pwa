@@ -44,10 +44,11 @@ const SEEDED_KEY = 'jibyar_seeded_v1';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard'); // dashboard | transactions | reports | settings
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState(() => {
     const saved = storage.getTheme();
-    if (saved === 'dark' || saved === 'light') return saved;
-    return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    if (saved === 'light' || saved === 'dark') return saved;
+    return 'dark';
   });
 
   const [transactions, setTransactions] = useState(() => {
@@ -93,6 +94,18 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(null), onUndo ? 5000 : 3200);
   }, []);
 
+  // Scroll hairline progress bar (inspired by goadex.com)
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeTab]);
+
   // Theme side-effect
   useEffect(() => {
     const root = document.documentElement;
@@ -103,7 +116,7 @@ export default function App() {
     }
     storage.setTheme(theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#070d19' : '#10b981');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#070708' : '#f4f4f2');
   }, [theme]);
 
   // Persist local cache whenever data changes
@@ -553,7 +566,6 @@ export default function App() {
 
   const trendData = useMemo(() => {
     if (period === 'daily') {
-      // Group by hour bucket for today
       const buckets = [
         { label: 'صبح', min: 0, max: 11, expense: 0, income: 0 },
         { label: 'ظهر', min: 12, max: 15, expense: 0, income: 0 },
@@ -595,7 +607,6 @@ export default function App() {
       return arr;
     }
 
-    // For long custom ranges (> 31 days), only plot days with activity
     return Object.keys(dayMap)
       .sort()
       .map((g) => ({
@@ -641,14 +652,14 @@ export default function App() {
       return {
         label: 'محلی',
         icon: CloudOff,
-        cls: 'text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80'
+        cls: 'text-[#686870] dark:text-[#8e8e96] bg-black/[0.04] dark:bg-[#121215] border-black/10 dark:border-[#1d1d21]'
       };
     }
     if (!isOnline) {
       return {
         label: 'آفلاین',
         icon: CloudOff,
-        cls: 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
+        cls: 'text-[#b88725] dark:text-[#d9a441] bg-[#d9a441]/10 border-[#d9a441]/25'
       };
     }
     if (isSyncing) {
@@ -656,20 +667,20 @@ export default function App() {
         label: 'همگام‌سازی',
         icon: Loader2,
         spin: true,
-        cls: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+        cls: 'text-[#0a0a0b] dark:text-[#f5f5f4] bg-black/[0.06] dark:bg-white/[0.08] border-black/15 dark:border-white/15'
       };
     }
     if (pendingQueue.length > 0) {
       return {
         label: `${toFaDigits(pendingQueue.length)} در صف`,
         icon: RefreshCw,
-        cls: 'text-amber-600 dark:text-amber-400 bg-amber-500/10'
+        cls: 'text-[#e05a2d] dark:text-[#ee6a3c] bg-[#ee6a3c]/10 border-[#ee6a3c]/25'
       };
     }
     return {
       label: 'متصل',
       icon: Cloud,
-      cls: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+      cls: 'text-[#0a0a0b] dark:text-[#f5f5f4] bg-black/[0.05] dark:bg-white/[0.07] border-black/10 dark:border-white/12'
     };
   };
 
@@ -679,29 +690,29 @@ export default function App() {
   return (
     <div className="min-h-screen app-bg flex flex-col">
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-30 pt-safe backdrop-blur-xl bg-white/75 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800/70">
+      <header className="sticky top-0 z-30 pt-safe backdrop-blur-xl bg-[#f4f4f2]/80 dark:bg-[#070708]/82 border-b border-black/[0.07] dark:border-white/[0.075]">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          {/* Brand */}
+          {/* Two-tone Brand Wordmark (Adex style) */}
           <button
             type="button"
             onClick={() => setActiveTab('dashboard')}
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex items-center gap-2.5 shrink-0 group"
           >
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-bl from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-600/25">
-              <Wallet className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-[10px] bg-[#0a0a0b] dark:bg-[#f5f5f4] text-[#f5f5f4] dark:text-[#0a0a0b] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+              <Wallet className="w-4 h-4" strokeWidth={2.2} />
             </div>
-            <div className="text-right">
-              <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+            <div className="text-right flex items-baseline gap-1.5">
+              <span className="text-sm sm:text-[15px] font-extrabold tracking-tight text-[#0a0a0b] dark:text-[#f5f5f4]">
                 جیب‌یار
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:block">
-                مدیریت مالی شخصی
-              </div>
+              </span>
+              <span className="text-[11px] font-semibold text-[#7b7b84] hidden sm:inline">
+                مالی
+              </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800">
+          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-[12px] bg-black/[0.04] dark:bg-[#0d0d0f] border border-black/[0.07] dark:border-[#1d1d21]">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -710,13 +721,13 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] text-xs font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                      ? 'bg-white dark:bg-[#1a1a1f] text-[#0a0a0b] dark:text-[#f5f5f4] shadow-sm border border-black/[0.06] dark:border-white/[0.09]'
+                      : 'text-[#686870] dark:text-[#8e8e96] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] border border-transparent'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                   {item.label}
                 </button>
               );
@@ -728,7 +739,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => (scriptUrl ? pullFromSheet() : setActiveTab('settings'))}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition-all ${syncUI.cls}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[10px] border text-[11px] font-semibold transition-all hover:border-black/20 dark:hover:border-[#3a3a42] ${syncUI.cls}`}
               title={scriptUrl ? 'کلیک برای همگام‌سازی' : 'تنظیم اتصال گوگل شیت'}
             >
               <SyncIcon className={`w-3.5 h-3.5 ${syncUI.spin ? 'animate-spin' : ''}`} />
@@ -738,111 +749,123 @@ export default function App() {
             <button
               type="button"
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              className="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-9 h-9 rounded-[10px] flex items-center justify-center border border-black/[0.09] dark:border-[#1d1d21] bg-white/70 dark:bg-[#0d0d0f] text-[#52525b] dark:text-[#c9c9cd] hover:border-black/25 dark:hover:border-[#3a3a42] transition-colors"
               title="تغییر حالت روشن / تاریک"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#d9a441]" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
               onClick={openNewTx}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition-all"
+              className="btn-primary-adex hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-bold"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4" strokeWidth={2.5} />
               ثبت جدید
             </button>
           </div>
         </div>
+
+        {/* Scroll Progress Hairline */}
+        <div className="h-[1px] w-full bg-transparent overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-l from-[#ee6a3c] via-[#f5f5f4]/70 to-transparent transition-[width] duration-75"
+            style={{ width: `${scrollProgress * 100}%` }}
+          />
+        </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 pt-4 pb-28 lg:pb-10">
-        {activeTab === 'dashboard' && (
-          <DashboardView
-            period={period}
-            onPeriodChange={setPeriod}
-            customStart={customStart}
-            customEnd={customEnd}
-            onCustomStartChange={setCustomStart}
-            onCustomEndChange={setCustomEnd}
-            periodLabel={ranges.label}
-            stats={stats}
-            categoryBreakdown={categoryBreakdown}
-            trendData={trendData}
-            recentTransactions={periodTransactions.slice(0, 6)}
-            quickButtons={quickButtons}
-            categories={categories}
-            onQuickAdd={handleQuickAdd}
-            onManageQuickButtons={() => setQuickModalOpen(true)}
-            onEditTx={openEditTx}
-            onOpenAllTransactions={() => setActiveTab('transactions')}
-            onOpenNewTx={openNewTx}
-          />
-        )}
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 pt-5 pb-28 lg:pb-12">
+        <div key={activeTab} className="animate-view-enter">
+          {activeTab === 'dashboard' && (
+            <DashboardView
+              period={period}
+              onPeriodChange={setPeriod}
+              customStart={customStart}
+              customEnd={customEnd}
+              onCustomStartChange={setCustomStart}
+              onCustomEndChange={setCustomEnd}
+              periodLabel={ranges.label}
+              stats={stats}
+              categoryBreakdown={categoryBreakdown}
+              trendData={trendData}
+              recentTransactions={periodTransactions.slice(0, 6)}
+              quickButtons={quickButtons}
+              categories={categories}
+              isDark={theme === 'dark'}
+              onQuickAdd={handleQuickAdd}
+              onManageQuickButtons={() => setQuickModalOpen(true)}
+              onEditTx={openEditTx}
+              onOpenAllTransactions={() => setActiveTab('transactions')}
+              onOpenNewTx={openNewTx}
+            />
+          )}
 
-        {activeTab === 'transactions' && (
-          <TransactionsView
-            transactions={transactions}
-            categories={categories}
-            period={period}
-            onPeriodChange={setPeriod}
-            customStart={customStart}
-            customEnd={customEnd}
-            onCustomStartChange={setCustomStart}
-            onCustomEndChange={setCustomEnd}
-            onEditTx={openEditTx}
-            onNotify={notify}
-          />
-        )}
+          {activeTab === 'transactions' && (
+            <TransactionsView
+              transactions={transactions}
+              categories={categories}
+              period={period}
+              onPeriodChange={setPeriod}
+              customStart={customStart}
+              customEnd={customEnd}
+              onCustomStartChange={setCustomStart}
+              onCustomEndChange={setCustomEnd}
+              onEditTx={openEditTx}
+              onNotify={notify}
+            />
+          )}
 
-        {activeTab === 'reports' && (
-          <ReportsView
-            periodTransactions={periodTransactions}
-            allTransactions={transactions}
-            categoryBreakdown={categoryBreakdown}
-            period={period}
-            onPeriodChange={setPeriod}
-            customStart={customStart}
-            customEnd={customEnd}
-            onCustomStartChange={setCustomStart}
-            onCustomEndChange={setCustomEnd}
-            periodLabel={ranges.label}
-            onNotify={notify}
-          />
-        )}
+          {activeTab === 'reports' && (
+            <ReportsView
+              periodTransactions={periodTransactions}
+              allTransactions={transactions}
+              categoryBreakdown={categoryBreakdown}
+              period={period}
+              onPeriodChange={setPeriod}
+              customStart={customStart}
+              customEnd={customEnd}
+              onCustomStartChange={setCustomStart}
+              onCustomEndChange={setCustomEnd}
+              periodLabel={ranges.label}
+              isDark={theme === 'dark'}
+              onNotify={notify}
+            />
+          )}
 
-        {activeTab === 'settings' && (
-          <SettingsView
-            scriptUrl={scriptUrl}
-            onSaveScriptUrl={handleSaveScriptUrl}
-            sheetMeta={sheetMeta}
-            lastSync={lastSync}
-            pendingCount={pendingQueue.length}
-            isSyncing={isSyncing}
-            onPullFromSheet={() => pullFromSheet()}
-            onPushAllToSheet={pushAllToSheet}
-            onRebuildReport={rebuildReport}
-            theme={theme}
-            onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            categories={categories}
-            onCategoriesChange={handleCategoriesChange}
-            accounts={accounts}
-            onAccountsChange={handleAccountsChange}
-            onOpenQuickButtons={() => setQuickModalOpen(true)}
-            transactions={transactions}
-            onImportBackup={handleImportBackup}
-            onLoadSampleData={handleLoadSampleData}
-            onClearAllData={handleClearAllData}
-            deferredInstallPrompt={deferredInstallPrompt}
-            onTriggerInstall={triggerInstall}
-            onNotify={notify}
-          />
-        )}
+          {activeTab === 'settings' && (
+            <SettingsView
+              scriptUrl={scriptUrl}
+              onSaveScriptUrl={handleSaveScriptUrl}
+              sheetMeta={sheetMeta}
+              lastSync={lastSync}
+              pendingCount={pendingQueue.length}
+              isSyncing={isSyncing}
+              onPullFromSheet={() => pullFromSheet()}
+              onPushAllToSheet={pushAllToSheet}
+              onRebuildReport={rebuildReport}
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              categories={categories}
+              onCategoriesChange={handleCategoriesChange}
+              accounts={accounts}
+              onAccountsChange={handleAccountsChange}
+              onOpenQuickButtons={() => setQuickModalOpen(true)}
+              transactions={transactions}
+              onImportBackup={handleImportBackup}
+              onLoadSampleData={handleLoadSampleData}
+              onClearAllData={handleClearAllData}
+              deferredInstallPrompt={deferredInstallPrompt}
+              onTriggerInstall={triggerInstall}
+              onNotify={notify}
+            />
+          )}
+        </div>
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-white/85 dark:bg-slate-950/88 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 pb-safe bg-[#f4f4f2]/90 dark:bg-[#070708]/92 backdrop-blur-xl border-t border-black/[0.08] dark:border-white/[0.08]">
         <div className="max-w-lg mx-auto px-3 h-16 grid grid-cols-5 items-center">
           {navItems.slice(0, 2).map((item) => {
             const Icon = item.icon;
@@ -853,11 +876,13 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`flex flex-col items-center justify-center gap-1 py-1 transition-colors ${
-                  active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'
+                  active
+                    ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
+                    : 'text-[#8e8e96] dark:text-[#686870]'
                 }`}
               >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.9} />
-                <span className="text-[10px] font-bold">{item.label}</span>
+                <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />
+                <span className="text-[10px] font-semibold">{item.label}</span>
               </button>
             );
           })}
@@ -867,10 +892,10 @@ export default function App() {
             <button
               type="button"
               onClick={openNewTx}
-              className="-mt-7 w-14 h-14 rounded-full bg-gradient-to-bl from-emerald-500 via-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-600/35 ring-4 ring-white dark:ring-slate-950 flex items-center justify-center active:scale-95 transition-transform"
+              className="-mt-7 w-14 h-14 rounded-full bg-[#0a0a0b] dark:bg-[#f5f5f4] text-[#f5f5f4] dark:text-[#0a0a0b] shadow-[0_12px_32px_rgba(0,0,0,0.6)] ring-4 ring-[#f4f4f2] dark:ring-[#070708] flex items-center justify-center active:scale-95 transition-transform"
               aria-label="ثبت تراکنش جدید"
             >
-              <Plus className="w-7 h-7" strokeWidth={2.5} />
+              <Plus className="w-6 h-6" strokeWidth={2.5} />
             </button>
           </div>
 
@@ -883,11 +908,13 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`flex flex-col items-center justify-center gap-1 py-1 transition-colors ${
-                  active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'
+                  active
+                    ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
+                    : 'text-[#8e8e96] dark:text-[#686870]'
                 }`}
               >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.9} />
-                <span className="text-[10px] font-bold">{item.label}</span>
+                <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />
+                <span className="text-[10px] font-semibold">{item.label}</span>
               </button>
             );
           })}
