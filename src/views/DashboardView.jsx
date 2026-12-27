@@ -54,7 +54,7 @@ export const DashboardView = memo(function DashboardView({
   } = stats;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6 sm:space-y-5">
       {/* Two-tone Adex-style Summary Heading */}
       <div className="flex flex-wrap items-end justify-between gap-2 pt-1 animate-rise">
         <div>
@@ -138,7 +138,7 @@ export const DashboardView = memo(function DashboardView({
       </div>
 
       {/* KPI Cards */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 animate-rise delay-2">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1 sm:pt-0 animate-rise delay-2">
         {/* Net Balance Hero Card */}
         <div className="col-span-2 lg:col-span-1 hero-obsidian-card rounded-[18px] p-5 text-[#f5f5f4]">
           <div className="relative z-10 flex flex-col justify-between h-full gap-4">

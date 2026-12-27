@@ -770,7 +770,7 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] text-xs font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-white dark:bg-[#1a1a1f] text-[#0a0a0b] dark:text-[#f5f5f4] shadow-sm border border-black/[0.06] dark:border-white/[0.09]'
+                      ? 'bg-[#ee6a3c]/12 text-[#ee6a3c] border border-[#ee6a3c]/25'
                       : 'text-[#686870] dark:text-[#8e8e96] hover:text-[#0a0a0b] dark:hover:text-[#f5f5f4] border border-transparent'
                   }`}
                 >
@@ -805,7 +805,7 @@ export default function App() {
             <button
               type="button"
               onClick={openNewTx}
-              className="btn-primary-adex hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-bold"
+              className="btn-primary-adex hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] text-xs font-bold"
             >
               <Plus className="w-4 h-4" strokeWidth={2.5} />
               ثبت جدید
@@ -923,10 +923,11 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-1 transition-colors ${
+                aria-current={active ? 'page' : undefined}
+                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] transition-colors ${
                   active
-                    ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
-                    : 'text-[#8e8e96] dark:text-[#686870]'
+                    ? 'text-[#ee6a3c] bg-[#ee6a3c]/12'
+                    : 'text-[#686870] dark:text-[#8e8e96]'
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />
@@ -940,10 +941,10 @@ export default function App() {
             <button
               type="button"
               onClick={openNewTx}
-              className="-mt-7 w-14 h-14 rounded-full bg-[#0a0a0b] dark:bg-[#f5f5f4] text-[#f5f5f4] dark:text-[#0a0a0b] shadow-[0_12px_32px_rgba(0,0,0,0.6)] ring-4 ring-[#f4f4f2] dark:ring-[#070708] flex items-center justify-center active:scale-95 transition-transform"
+              className="nav-fab -mt-7 w-14 h-14 rounded-full bg-[#ee6a3c] text-white border-[3px] border-[#f4f4f2] dark:border-[#070708] flex items-center justify-center active:scale-95 transition-transform"
               aria-label="ثبت تراکنش جدید"
             >
-              <Plus className="w-6 h-6" strokeWidth={2.5} />
+              <Plus className="w-6 h-6" strokeWidth={2.6} />
             </button>
           </div>
 
@@ -955,10 +956,11 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-1 py-1 transition-colors ${
+                aria-current={active ? 'page' : undefined}
+                className={`mx-1 flex flex-col items-center justify-center gap-1 py-2 rounded-[12px] transition-colors ${
                   active
-                    ? 'text-[#0a0a0b] dark:text-[#f5f5f4]'
-                    : 'text-[#8e8e96] dark:text-[#686870]'
+                    ? 'text-[#ee6a3c] bg-[#ee6a3c]/12'
+                    : 'text-[#686870] dark:text-[#8e8e96]'
                 }`}
               >
                 <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.8} />

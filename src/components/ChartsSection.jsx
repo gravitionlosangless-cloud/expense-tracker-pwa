@@ -328,10 +328,10 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
               <button
                 type="button"
                 onClick={() => setTrendMode('bar')}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold border transition-all ${
                   trendMode === 'bar'
-                    ? 'bg-white dark:bg-[#222227] text-[#0a0a0b] dark:text-[#f5f5f4] shadow-sm'
-                    : 'text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
+                    ? 'bg-white dark:bg-[#222227] text-[#ee6a3c] border-[#ee6a3c]/30 shadow-sm'
+                    : 'border-transparent text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
@@ -340,10 +340,10 @@ export const ChartsSection = memo(function ChartsSection({ categoryBreakdown, tr
               <button
                 type="button"
                 onClick={() => setTrendMode('area')}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold border transition-all ${
                   trendMode === 'area'
-                    ? 'bg-white dark:bg-[#222227] text-[#0a0a0b] dark:text-[#f5f5f4] shadow-sm'
-                    : 'text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
+                    ? 'bg-white dark:bg-[#222227] text-[#ee6a3c] border-[#ee6a3c]/30 shadow-sm'
+                    : 'border-transparent text-[#686870] dark:text-[#7b7b84] hover:text-[#0a0a0b] dark:hover:text-[#c9c9cd]'
                 }`}
               >
                 <LineChartIcon className="w-3.5 h-3.5" />

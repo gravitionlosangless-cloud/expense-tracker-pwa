@@ -385,17 +385,28 @@
 .delay-4 { animation-delay: 200ms; }
 .delay-5 { animation-delay: 250ms; }
 
-/* Mobile performance pass: flat opaque surfaces, no backdrop blur, light shadows,
-   and no looping/decorative animation while scrolling on phones */
+/* Mobile pass: light static depth with matte surfaces, no backdrop blur,
+   no hover effects, no continuous animations, and 120ms feedback on controls */
 @media (max-width: 768px) {
+  :root {
+    --ember: #ee6a3c;
+  }
+
   .app-bg {
     background-color: #f4f4f2;
-    background-image: none;
+    background-image: radial-gradient(
+      ellipse 90% 44% at 50% 0%,
+      rgba(255, 255, 255, 0.65) 0%,
+      transparent 70%
+    );
     background-attachment: scroll;
   }
 
   .dark .app-bg {
     background-color: #070708;
+    background-image:
+      radial-gradient(ellipse 90% 42% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 68%),
+      radial-gradient(ellipse 55% 30% at 12% 4%, rgba(238, 106, 60, 0.045) 0%, transparent 65%);
   }
 
   .app-bg::before {
@@ -409,19 +420,27 @@
   }
 
   header.sticky {
-    background-color: #f4f4f2;
+    background-color: #f4f4f2 !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(10, 10, 11, 0.08) !important;
   }
 
   .dark header.sticky {
-    background-color: #070708;
+    background-color: #070708 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   nav.fixed.bottom-0 {
-    background-color: #f4f4f2;
+    background-color: #f4f4f2 !important;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f4f4f2 100%) !important;
+    border-top: 1px solid rgba(10, 10, 11, 0.08) !important;
+    box-shadow: none !important;
   }
 
   .dark nav.fixed.bottom-0 {
-    background-color: #070708;
+    background-color: #0c0c0e !important;
+    background-image: linear-gradient(180deg, #141417 0%, #0c0c0e 100%) !important;
+    border-top-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   /* Remove every Tailwind/backdrop blur utility on mobile */
@@ -438,49 +457,68 @@
     transition: none !important;
   }
 
+  /* Cards keep a hairline + gentle fixed gradient for low-cost depth */
   .glass-card {
-    background-color: #ffffff;
-    background-image: none;
-    box-shadow: none !important;
+    background-color: #ffffff !important;
+    background-image: linear-gradient(165deg, #ffffff 0%, #f4f4f2 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    border: 1px solid rgba(10, 10, 11, 0.08) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
   }
 
   .dark .glass-card {
-    background-color: #111113;
-  }
-
-  .glass-card-hover:hover {
-    transform: none !important;
+    background-color: #0c0c0e !important;
+    background-image: linear-gradient(165deg, #141417 0%, #0c0c0e 100%) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   }
 
   .hero-obsidian-card {
-    background-color: #111113;
-    background-image: none;
-    box-shadow: none !important;
-  }
-
-  .dark .hero-obsidian-card {
-    background-color: #111113;
+    background-color: #0c0c0e !important;
+    background-image:
+      radial-gradient(ellipse 75% 70% at 88% 0%, rgba(238, 106, 60, 0.11) 0%, transparent 62%),
+      linear-gradient(155deg, #141417 0%, #0c0c0e 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   }
 
   .ember-glow-card {
-    background-color: #ffffff;
-    background-image: none;
-    box-shadow: none !important;
+    background-color: #ffffff !important;
+    background-image:
+      radial-gradient(ellipse 70% 70% at 85% 0%, rgba(238, 106, 60, 0.12) 0%, transparent 64%),
+      linear-gradient(165deg, #ffffff 0%, #f4f4f2 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    border-color: rgba(238, 106, 60, 0.32) !important;
+    box-shadow: inset 0 1px 0 rgba(238, 106, 60, 0.2) !important;
   }
 
   .dark .ember-glow-card {
-    background-color: #111113;
-    background-image: none;
-    box-shadow: none !important;
+    background-color: #0c0c0e !important;
+    background-image:
+      radial-gradient(ellipse 70% 70% at 85% 0%, rgba(238, 106, 60, 0.14) 0%, transparent 64%),
+      linear-gradient(165deg, #141417 0%, #0c0c0e 100%) !important;
+    border-color: rgba(238, 106, 60, 0.32) !important;
+    box-shadow: inset 0 1px 0 rgba(238, 106, 60, 0.22) !important;
   }
 
   .brand-mark-tile {
-    background-color: #111113;
-    background-image: none;
-    box-shadow: none !important;
+    background-color: #111113 !important;
+    background-image: linear-gradient(155deg, #1b1b1f 0%, #0c0c0e 100%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
   }
 
   .btn-primary-adex {
+    box-shadow: none !important;
+  }
+
+  [class*='shadow-2xl'],
+  [class*='shadow-lg'],
+  [class*='shadow-[#'] {
     box-shadow: none !important;
   }
 
@@ -507,16 +545,47 @@
     display: none;
   }
 
+  /* Neutralize every hover-driven lift/scale/glow/shadow on phones */
+  [class*='hover:']:hover,
+  .group:hover [class*='group-hover:'] {
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    rotate: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .glass-card-hover:hover {
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .btn-primary-adex:hover {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Only short color/border/transform feedback remains on controls */
+  button,
+  a,
+  [role='button'] {
+    transition-property: color, border-color, transform !important;
+    transition-duration: 120ms !important;
+    transition-timing-function: ease !important;
+  }
+
   .animate-rise,
   .animate-view-enter,
   .animate-slide-up,
   .animate-fade-in,
-  .animate-pop-in {
-    animation: none !important;
-  }
-
+  .animate-pop-in,
   .animate-spin {
-    animation-duration: 1.6s !important;
+    animation: none !important;
   }
 
   .glass-card *,
