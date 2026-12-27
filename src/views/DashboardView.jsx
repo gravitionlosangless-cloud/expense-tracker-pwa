@@ -311,7 +311,6 @@ export function DashboardView({
           categoryBreakdown={categoryBreakdown}
           trendData={trendData}
           isDark={isDark}
-          highestDay={highestDay}
         />
       </div>
 

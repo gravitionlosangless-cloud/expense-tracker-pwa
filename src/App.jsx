@@ -569,23 +569,23 @@ export default function App() {
 
   const trendData = useMemo(() => {
     if (period === 'daily') {
-      const buckets = [
-        { label: 'صبح', min: 0, max: 11, expense: 0, income: 0 },
-        { label: 'ظهر', min: 12, max: 15, expense: 0, income: 0 },
-        { label: 'عصر', min: 16, max: 19, expense: 0, income: 0 },
-        { label: 'شب', min: 20, max: 23, expense: 0, income: 0 }
-      ];
-      for (const tx of periodTransactions) {
-        const hour = Number(String(tx.time || '12:00').split(':')[0]) || 12;
-        const b = buckets.find((x) => hour >= x.min && hour <= x.max) || buckets[1];
-        if (tx.type === TRANSACTION_TYPES.INCOME) b.income += Number(tx.amount) || 0;
-        if (tx.type === TRANSACTION_TYPES.EXPENSE) b.expense += Number(tx.amount) || 0;
-      }
-      return buckets;
+      return [...periodTransactions]
+        .filter(
+          (tx) =>
+            tx.type === TRANSACTION_TYPES.INCOME || tx.type === TRANSACTION_TYPES.EXPENSE
+        )
+        .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')))
+        .map((tx) => ({
+          label: toFaDigits(tx.time || '00:00'),
+          expense:
+            tx.type === TRANSACTION_TYPES.EXPENSE ? Number(tx.amount) || 0 : 0,
+          income:
+            tx.type === TRANSACTION_TYPES.INCOME ? Number(tx.amount) || 0 : 0
+        }));
     }
 
     const totalDays = daysBetweenInclusive(ranges.start, ranges.end);
-    const maxPoints = Math.min(totalDays, 31);
+    const maxDailyPoints = 62;
     const dayMap = {};
 
     for (const tx of periodTransactions) {
@@ -594,10 +594,10 @@ export default function App() {
       if (tx.type === TRANSACTION_TYPES.EXPENSE) dayMap[tx.gregorianDate].expense += Number(tx.amount) || 0;
     }
 
-    if (totalDays <= 31) {
+    if (totalDays <= maxDailyPoints) {
       const todayG = todayGregorianStr();
       const capEnd = period === 'monthly' && ranges.end > todayG ? todayG : ranges.end;
-      const count = Math.min(daysBetweenInclusive(ranges.start, capEnd), maxPoints);
+      const count = Math.max(0, Math.min(daysBetweenInclusive(ranges.start, capEnd), maxDailyPoints));
       const arr = [];
       for (let i = 0; i < count; i++) {
         const g = addDaysGregorian(ranges.start, i);

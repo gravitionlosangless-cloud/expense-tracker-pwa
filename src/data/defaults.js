@@ -46,19 +46,28 @@ export const COLOR_OPTIONS = [
   '#64748b'  // slate
 ];
 
-const LEGACY_GREEN_MAP = {
-  '#10b981': '#ee6a3c',
-  '#059669': '#ee6a3c',
-  '#0f766e': '#ee6a3c',
-  '#047857': '#ee6a3c',
-  '#34d399': '#ee6a3c',
-  '#6ee7b7': '#ee6a3c',
-  '#84cc16': '#eab308'
-};
+// Legacy palette tokens from older backups, matched numerically and remapped
+// to the current ember theme when old local data is loaded.
+const LEGACY_PALETTE = [
+  [16, 185, 129],
+  [5, 150, 105],
+  [15, 118, 110],
+  [4, 120, 87],
+  [52, 211, 153],
+  [110, 231, 183]
+];
+
+const LEGACY_COLOR_REMAP = Object.fromEntries([
+  ...LEGACY_PALETTE.map(([r, g, b]) => [
+    `#${[r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('')}`,
+    '#ee6a3c'
+  ]),
+  ['#84cc16', '#eab308']
+]);
 
 export function normalizeThemeColor(color) {
   if (!color) return color;
-  return LEGACY_GREEN_MAP[String(color).toLowerCase()] || color;
+  return LEGACY_COLOR_REMAP[String(color).toLowerCase()] || color;
 }
 
 export function normalizeCategories(list) {
