@@ -480,9 +480,55 @@ function buildReportSheet_(ss) {
 }
 
 /**
+ * استخراج نام دسته‌بندی‌ها از یک مقدار پیکربندی (آرایه‌ای از اشیاء یا رشته‌ها)
+ * پشتیبانی از کلیدهای name / label / title و مقادیر رشته‌ای ساده
+ */
+function extractCategoryNames_(raw) {
+  if (!Array.isArray(raw)) return [];
+
+  const names = [];
+  const seen = {};
+
+  raw.forEach((item) => {
+    let name = '';
+    if (typeof item === 'string') {
+      name = item;
+    } else if (item && typeof item === 'object') {
+      name = item.name || item.label || item.title || '';
+    } else if (typeof item === 'number') {
+      name = String(item);
+    }
+
+    name = String(name || '').trim();
+    if (!name) return;
+    if (seen[name]) return;
+
+    seen[name] = true;
+    names.push(name);
+  });
+
+  return names;
+}
+
+/**
  * استخراج همه دسته‌بندی‌ها برای ساخت جدول SUMIFS
+ * - اگر config.categories در شیت «تنظیمات» آرایه غیرخالی باشد، دقیقاً همان دسته‌ها
+ *   مبنای جدول گزارش قرار می‌گیرند (بدون افزودن DEFAULT_CATEGORIES)
+ * - در غیر این صورت، به DEFAULT_CATEGORIES و دسته‌بندی‌های ثبت‌شده در ستون G
+ *   شیت «تراکنش‌ها» بازگردانده می‌شود
  */
 function getAllCategoriesForReport_(ss) {
+  let config = {};
+  try {
+    config = readConfig_(ss) || {};
+  } catch (e) {
+    config = {};
+  }
+
+  const configured = extractCategoryNames_(config.categories);
+  if (configured.length > 0) return configured;
+
+  // حالت پشتیبان: تنظیمات خالی است → دسته‌های پیش‌فرض + دسته‌های موجود در تراکنش‌ها
   const set = {};
   DEFAULT_CATEGORIES.forEach((c) => { set[c] = true; });
 
@@ -797,6 +843,11 @@ function doPost(e) {
     if (action === 'saveConfig') {
       if (body.config && typeof body.config === 'object') {
         saveConfig_(ss, body.config);
+        // اگر دسته‌بندی‌ها تغییر کرده باشد، شیت «خلاصه و گزارش» بازسازی می‌شود
+        // تا ردیف‌های SUMIFS دقیقاً با دسته‌بندی‌های جدید همگام بمانند.
+        if (Object.prototype.hasOwnProperty.call(body.config, 'categories')) {
+          buildReportSheet_(ss);
+        }
       }
       return jsonResponse_({ ok: true });
     }
