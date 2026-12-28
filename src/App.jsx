@@ -432,8 +432,29 @@ export default function App() {
 
   const handleCategoriesChange = useCallback((next) => {
     setCategories(next);
-    syncConfigToSheet({ categories: next });
-  }, [syncConfigToSheet]);
+    // همگام‌سازی تنظیمات دسته‌بندی‌ها با شیت «تنظیمات» و سپس بازسازی
+    // شیت «خلاصه و گزارش» تا ردیف‌های SUMIFS با دسته‌های جدید همگام بمانند.
+    if (!scriptUrl || !navigator.onLine) {
+      syncConfigToSheet({ categories: next });
+      return;
+    }
+    setIsSyncing(true);
+    sheetsApi
+      .saveConfig(scriptUrl, { categories: next })
+      .then(() => sheetsApi.rebuildReport(scriptUrl))
+      .then(() => {
+        const now = new Date().toISOString();
+        storage.setLastSync(now);
+        setLastSync(now);
+        notify('دسته‌بندی‌ها ذخیره و گزارش شیت بازسازی شد');
+      })
+      .catch(() => {
+        notify('ذخیره دسته‌بندی‌ها در گوگل شیت ناموفق بود', 'error');
+      })
+      .finally(() => {
+        setIsSyncing(false);
+      });
+  }, [scriptUrl, syncConfigToSheet, notify]);
 
   const handleAccountsChange = useCallback((next) => {
     setAccounts(next);
